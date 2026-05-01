@@ -2,16 +2,25 @@
 
 import type React from "react"
 import { useState } from "react"
-import { Check, X } from "lucide-react"
+import { Check, Loader2, X } from "lucide-react"
 
-export function Hero() {
+interface HeroProps {
+  onWaitlistSuccess: () => void
+}
+
+export function Hero({ onWaitlistSuccess }: HeroProps) {
   const [email, setEmail] = useState("")
-  const [submitted, setSubmitted] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    if (!email) return
-    setSubmitted(true)
+    if (!email || isSubmitting) return
+    setIsSubmitting(true)
+    // Simulate network request — replace with real API call when ready
+    await new Promise((resolve) => setTimeout(resolve, 1000))
+    setIsSubmitting(false)
+    setEmail("")
+    onWaitlistSuccess()
   }
 
   return (
@@ -56,9 +65,18 @@ export function Hero() {
               />
               <button
                 type="submit"
-                className="inline-flex h-12 items-center justify-center rounded-xl bg-primary px-6 text-base font-medium text-primary-foreground shadow-sm transition-all duration-300 ease-out hover:scale-[1.05] hover:bg-primary/95 hover:shadow-lg hover:shadow-primary/30 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:ring-offset-2 focus:ring-offset-background active:scale-[1.02]"
+                disabled={isSubmitting}
+                aria-busy={isSubmitting}
+                className="inline-flex h-12 min-w-[160px] items-center justify-center gap-2 rounded-xl bg-primary px-6 text-base font-medium text-primary-foreground shadow-sm transition-all duration-300 ease-out hover:scale-[1.05] hover:bg-primary/95 hover:shadow-lg hover:shadow-primary/30 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:ring-offset-2 focus:ring-offset-background active:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-75 disabled:hover:scale-100"
               >
-                {submitted ? "You're in" : "Join the waitlist"}
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                    <span>Joining…</span>
+                  </>
+                ) : (
+                  "Join the waitlist"
+                )}
               </button>
             </form>
 

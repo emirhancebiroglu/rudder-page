@@ -1,6 +1,10 @@
-import { ListX, Palette, Frown } from "lucide-react"
+import { ListX, Palette, Frown, Brain } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 import { Reveal } from "./reveal"
+
+interface ProblemProps {
+  onQuizOpen: () => void
+}
 
 type ProblemCard = {
   icon: LucideIcon
@@ -22,7 +26,7 @@ const cards: ProblemCard[] = [
   },
 ]
 
-export function Problem() {
+export function Problem({ onQuizOpen }: ProblemProps) {
   return (
     <section
       aria-labelledby="problem-heading"
@@ -73,6 +77,38 @@ export function Problem() {
             </Reveal>
           ))}
         </ul>
+
+        {/* Call-Out Band */}
+        <Reveal delay={600}>
+          <div
+            className="mx-auto mt-20 flex w-full max-w-5xl flex-col items-center justify-between gap-6 rounded-2xl border border-[#8BAB8D]/30 px-8 py-10 text-center sm:flex-row sm:text-left"
+            style={{ background: "rgba(139,171,141,0.07)" }}
+          >
+            <div className="flex flex-col gap-2 sm:max-w-md">
+              <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: "#8BAB8D" }}>
+                Understand your brain
+              </p>
+              <h3 className="text-pretty text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+                Struggling with these?{" "}
+                <span className="text-primary">Find out why.</span>
+              </h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                It&apos;s not laziness — it&apos;s just how your brain is wired.
+                A 60-second quiz to get some clarity.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              id="quiz-callout-btn"
+              onClick={onQuizOpen}
+              className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-[#8BAB8D]/40 bg-[#8BAB8D]/15 px-6 py-3.5 text-sm font-semibold text-foreground shadow-sm transition-all duration-300 ease-out hover:scale-[1.03] hover:bg-[#8BAB8D]/25 hover:shadow-md hover:shadow-[#8BAB8D]/20 focus:outline-none focus:ring-2 focus:ring-[#8BAB8D]/50 focus:ring-offset-2 focus:ring-offset-background active:scale-[1.01]"
+            >
+              <Brain className="h-4 w-4" aria-hidden="true" />
+              Take the 1-Min ADHD Brain Quiz
+            </button>
+          </div>
+        </Reveal>
       </div>
     </section>
   )

@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
 
 type RevealProps = {
   children: ReactNode
@@ -28,6 +28,10 @@ export function Reveal({
 }: RevealProps) {
   const ref = useRef<HTMLElement | null>(null)
   const [visible, setVisible] = useState(false)
+ 
+   const setRef = useCallback((node: HTMLElement | null) => {
+     ref.current = node
+   }, [])
 
   useEffect(() => {
     const node = ref.current
@@ -35,8 +39,8 @@ export function Reveal({
 
     // If IntersectionObserver isn't available, just show.
     if (typeof IntersectionObserver === "undefined") {
-      setVisible(true)
-      return
+      const timer = setTimeout(() => setVisible(true), 0)
+      return () => clearTimeout(timer)
     }
 
     const observer = new IntersectionObserver(
@@ -60,7 +64,7 @@ export function Reveal({
 
   return (
     <Tag
-      ref={ref}
+      ref={setRef}
       style={style}
       className={`reveal ${visible ? "is-visible" : ""} ${className}`.trim()}
     >
