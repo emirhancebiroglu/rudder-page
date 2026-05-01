@@ -27,7 +27,7 @@ export function Footer() {
               Rudder
             </span>
             <p className="text-sm leading-relaxed">
-              Built by someone with ADHD, for people with ADHD.
+              Built for people with ADHD.
             </p>
           </div>
 

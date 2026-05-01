@@ -2,6 +2,7 @@
 
 import type React from "react"
 import { useState } from "react"
+import { AnimatePresence, motion } from "framer-motion"
 import { Check, Loader2, X } from "lucide-react"
 
 interface HeroProps {
@@ -34,7 +35,7 @@ export function Hero({ onWaitlistSuccess }: HeroProps) {
           >
             <div className="mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-border bg-card/60 px-3 py-1 text-xs font-medium text-muted-foreground">
               <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-              Early access — limited spots
+              Early access
             </div>
 
             <h1 className="text-pretty text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
@@ -98,61 +99,159 @@ export function Hero({ onWaitlistSuccess }: HeroProps) {
   )
 }
 
+const ADHD_TASKS = [
+  { id: "t1", text: "Call the dentist to schedule a cleaning", themeColor: "#D4845A" },
+  { id: "t2", text: "Reply to Sarah's email", themeColor: "#8BAB8D" },
+  { id: "t3", text: "Cancel that free trial", themeColor: "#E8B84B" },
+  { id: "t4", text: "Drink a glass of water", themeColor: "#C75C5C" },
+]
+
+const CARD_OFFSET = 20
+const SCALE_FACTOR = 0.06
+
 function OtatCard() {
+  const [cards, setCards] = useState(ADHD_TASKS)
+  const [feedbacks, setFeedbacks] = useState<{ id: number; type: "done" | "skip" }[]>([])
+
+  function handleAction(type: "done" | "skip") {
+    const id = Date.now() + Math.random()
+    setFeedbacks((prev) => [...prev, { id, type }])
+    
+    setTimeout(() => {
+      setFeedbacks((prev) => prev.filter((f) => f.id !== id))
+    }, 1000)
+
+    setCards((prevCards) => {
+      const newArray = [...prevCards]
+      // Exact Aceternity logic: pop from back, unshift to front
+      newArray.unshift(newArray.pop()!)
+      return newArray
+    })
+  }
+
   return (
     <div className="relative w-full max-w-sm animate-float">
       {/* Soft warm glow behind the card */}
       <div
         aria-hidden="true"
-        className="absolute -inset-6 -z-10 rounded-[2rem] bg-primary/10 blur-2xl"
+        className="absolute -inset-6 -z-10 rounded-[2rem] bg-[#D4845A]/20 blur-2xl"
       />
 
-      <article
-        className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-lg"
-        aria-label="OTAT app preview"
-      >
-        {/* Tiny app chrome */}
-        <div className="flex items-center justify-between border-b border-border/70 px-5 py-3">
-          <div className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-muted" />
-            <span className="h-2.5 w-2.5 rounded-full bg-muted" />
-            <span className="h-2.5 w-2.5 rounded-full bg-muted" />
-          </div>
-          <span className="text-[11px] font-medium uppercase tracking-widest text-muted-foreground">
-            OTAT
-          </span>
-        </div>
+      {/* Card stack container */}
+      <div className="relative mx-auto flex h-[340px] w-full items-center justify-center sm:h-[360px] mt-10">
+        {cards.map((task, index) => {
+          const isTop = index === 0
 
-        {/* Card body */}
-        <div className="flex flex-col items-center px-8 py-12 text-center sm:px-10 sm:py-14">
-          <p className="text-sm text-muted-foreground">
-            Hey. Here&apos;s your thing.
-          </p>
-
-          <h2 className="mt-6 text-pretty text-2xl font-semibold leading-snug tracking-tight text-foreground sm:text-[1.65rem]">
-            Call the dentist to schedule a cleaning
-          </h2>
-
-          <div className="mt-10 flex w-full items-center justify-center gap-3">
-            <button
-              type="button"
-              className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-primary text-base font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary/40"
-              aria-label="Mark as done"
+          return (
+            <motion.article
+              key={task.id}
+              className="absolute inset-0 flex flex-col overflow-hidden rounded-2xl border border-border shadow-xl w-full"
+              style={{
+                backgroundColor: "#FFF8F0",
+                pointerEvents: isTop ? "auto" : "none",
+                transformOrigin: "top center",
+              }}
+              animate={{
+                top: index * -CARD_OFFSET,
+                scale: 1 - index * SCALE_FACTOR,
+                zIndex: cards.length - index,
+              }}
+              transition={{
+                duration: 0.4,
+                ease: "easeOut",
+              }}
+              aria-hidden={!isTop}
+              aria-label={isTop ? "OTAT app preview" : undefined}
             >
-              <Check className="h-5 w-5" aria-hidden="true" />
-              Done
-            </button>
-            <button
-              type="button"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-border bg-transparent px-5 text-base font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
-              aria-label="Skip this task"
-            >
-              <X className="h-5 w-5" aria-hidden="true" />
-              Skip
-            </button>
+              {/* Tiny app chrome */}
+              <div className="flex shrink-0 items-center justify-between border-b border-black/5 px-5 py-3">
+                <div className="flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: task.themeColor, opacity: 1 }} />
+                  <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: task.themeColor, opacity: 0.6 }} />
+                  <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: task.themeColor, opacity: 0.3 }} />
+                </div>
+                <span className="text-[11px] font-medium uppercase tracking-widest text-black/40">
+                  OTAT
+                </span>
+              </div>
+
+              {/* Card body */}
+              <div className="flex flex-1 flex-col items-center px-8 py-8 text-center sm:px-10 sm:py-10">
+                <p className="shrink-0 text-sm opacity-60" style={{ color: "#2D2A26" }}>
+                  Hey. Here&apos;s your thing.
+                </p>
+
+                <div className="flex w-full flex-1 items-center justify-center">
+                  <h2
+                    className="text-pretty text-2xl font-semibold leading-snug tracking-tight sm:text-[1.65rem]"
+                    style={{ color: "#2D2A26" }}
+                  >
+                    {task.text}
+                  </h2>
+                </div>
+
+                <div className="mt-auto flex w-full shrink-0 items-center justify-center gap-3 relative">
+                  <button
+                    type="button"
+                    onClick={() => handleAction("done")}
+                    disabled={!isTop}
+                    className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-xl text-base font-medium text-white shadow-sm transition-all duration-200 hover:scale-[1.03] hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-[#D4845A]/40 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50"
+                    style={{ backgroundColor: "#D4845A" }}
+                    aria-label="Mark as done"
+                  >
+                    <Check className="h-5 w-5" aria-hidden="true" />
+                    Done
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleAction("skip")}
+                    disabled={!isTop}
+                    className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-black/10 bg-transparent px-5 text-base font-medium transition-all duration-200 hover:scale-[1.03] hover:bg-black/5 focus:outline-none focus:ring-2 focus:ring-primary/30 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50"
+                    style={{ color: "#2D2A26" }}
+                    aria-label="Skip this task"
+                  >
+                    <X className="h-5 w-5" aria-hidden="true" />
+                    Skip
+                  </button>
+                </div>
+              </div>
+            </motion.article>
+          )
+        })}
+
+        {/* Feedback Particle System */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-8 sm:bottom-10 z-50 flex px-8 sm:px-10">
+          <div className="relative flex w-full h-12 items-center justify-center gap-3">
+            <AnimatePresence>
+              {feedbacks.map((f) => (
+                f.type === "done" ? (
+                  <motion.div
+                    key={f.id}
+                    initial={{ opacity: 1, y: 0, x: 0 }}
+                    animate={{ opacity: 0, y: 25, x: -15 }}
+                    transition={{ duration: 0.8, ease: "easeOut" }}
+                    className="absolute -bottom-4 left-[10%] rounded-full border border-gray-100 bg-white px-3 py-1 text-sm font-medium shadow-md"
+                    style={{ color: "#D4845A" }}
+                  >
+                    ✨ Nice!
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key={f.id}
+                    initial={{ opacity: 1, y: 0, x: 0 }}
+                    animate={{ opacity: 0, y: 25, x: 15 }}
+                    transition={{ duration: 0.8, ease: "easeOut" }}
+                    className="absolute -bottom-4 right-[10%] rounded-full border border-gray-100 bg-white px-3 py-1 text-sm font-medium shadow-md"
+                    style={{ color: "#8BAB8D" }}
+                  >
+                    🍃 Let it go
+                  </motion.div>
+                )
+              ))}
+            </AnimatePresence>
           </div>
         </div>
-      </article>
+      </div>
     </div>
   )
 }

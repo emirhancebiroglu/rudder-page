@@ -36,7 +36,7 @@ export default function Page() {
           />
 
           {/* Panel */}
-          <div className="animate-modal-in relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-border bg-card shadow-2xl shadow-foreground/10">
+          <div className="animate-modal-in relative z-10 w-full max-w-xl max-h-[85vh] overflow-hidden rounded-2xl border border-border bg-card shadow-2xl shadow-foreground/10">
             {/* Close button */}
             <button
               type="button"
