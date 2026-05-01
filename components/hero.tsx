@@ -29,7 +29,8 @@ export function Hero() {
             </div>
 
             <h1 className="text-pretty text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-              The anti-productivity app for ADHD brains.
+              The <span className="text-primary">anti-productivity</span> app
+              for ADHD brains.
             </h1>
 
             <p className="mt-5 max-w-md text-pretty text-lg leading-relaxed text-muted-foreground">
@@ -55,7 +56,7 @@ export function Hero() {
               />
               <button
                 type="submit"
-                className="inline-flex h-12 items-center justify-center rounded-xl bg-primary px-6 text-base font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:ring-offset-2 focus:ring-offset-background"
+                className="inline-flex h-12 items-center justify-center rounded-xl bg-primary px-6 text-base font-medium text-primary-foreground shadow-sm transition-all duration-300 ease-out hover:scale-[1.05] hover:bg-primary/95 hover:shadow-lg hover:shadow-primary/30 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:ring-offset-2 focus:ring-offset-background active:scale-[1.02]"
               >
                 {submitted ? "You're in" : "Join the waitlist"}
               </button>
@@ -81,7 +82,7 @@ export function Hero() {
 
 function OtatCard() {
   return (
-    <div className="relative w-full max-w-sm">
+    <div className="relative w-full max-w-sm animate-float">
       {/* Soft warm glow behind the card */}
       <div
         aria-hidden="true"

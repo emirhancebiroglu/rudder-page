@@ -1,5 +1,5 @@
 @import 'tailwindcss';
-@import "tw-animate-css";
+@import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -146,11 +146,60 @@
       forwards;
   }
 
+  /* Scroll-triggered fade-in-up: initial hidden state, becomes visible
+     when the .is-visible class is added by IntersectionObserver. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 800ms cubic-bezier(0.22, 0.61, 0.36, 1),
+      transform 800ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Slow continuous levitation for UI mockups */
+  @keyframes levitate {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+
+  .animate-float {
+    animation: levitate 5s ease-in-out infinite;
+  }
+
+  .animate-float-slow {
+    animation: levitate 6.5s ease-in-out infinite;
+  }
+
+  .animate-float-slower {
+    animation: levitate 7.5s ease-in-out infinite;
+    animation-delay: 1.2s;
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .animate-gentle-in {
+    .animate-gentle-in,
+    .animate-float,
+    .animate-float-slow,
+    .animate-float-slower {
       animation: none;
       opacity: 1;
       transform: none;
+    }
+
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
     }
   }
 }
