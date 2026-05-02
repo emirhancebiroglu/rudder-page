@@ -52,11 +52,11 @@ export function Hero({ onWaitlistSuccess }: HeroProps) {
               className="mt-8 flex w-full max-w-md flex-col gap-3 sm:flex-row"
               aria-label="Join the waitlist"
             >
-              <label htmlFor="email" className="sr-only">
+              <label htmlFor="hero-email-input" className="sr-only">
                 Email address
               </label>
               <input
-                id="email"
+                id="hero-email-input"
                 type="email"
                 required
                 value={email}
