@@ -216,13 +216,42 @@
     animation: modal-scale-in 380ms cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
   }
 
+  /* Infinite marquee — scrolls a duplicated list seamlessly */
+  @keyframes marquee-left {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes marquee-right {
+    0% {
+      transform: translateX(-50%);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+
+  .animate-marquee-left {
+    animation: marquee-left 40s linear infinite;
+  }
+
+  .animate-marquee-right {
+    animation: marquee-right 40s linear infinite;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .animate-gentle-in,
     .animate-float,
     .animate-float-slow,
     .animate-float-slower,
     .animate-backdrop-in,
-    .animate-modal-in {
+    .animate-modal-in,
+    .animate-marquee-left,
+    .animate-marquee-right {
       animation: none;
       opacity: 1;
       transform: none;

@@ -11,12 +11,12 @@ export function Footer() {
   return (
     <footer
       className="border-t border-border"
-      style={{ backgroundColor: "#F5EFE6" }}
+      style={{ backgroundColor: "#2D2A26" }}
     >
       <div className="mx-auto max-w-6xl px-6 py-12 md:px-10">
         <div
           className="flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between"
-          style={{ color: "#7A756E" }}
+          style={{ color: "#FFF8F099" }}
         >
           {/* Left: brand + tagline */}
           <div className="flex flex-col gap-1">
@@ -38,7 +38,7 @@ export function Footer() {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="transition-colors hover:text-foreground"
+                    className="transition-colors hover:text-[#D4845A]"
                   >
                     {link.label}
                   </Link>

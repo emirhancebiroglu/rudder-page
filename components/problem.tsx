@@ -1,44 +1,139 @@
-import { ListX, Palette, Frown, Brain, Sparkles } from "lucide-react"
+"use client"
+
+import {
+  Clock,
+  Layers,
+  Mail,
+  Monitor,
+  Music,
+  BatteryWarning,
+  MessageSquareOff,
+  Zap,
+  BookOpen,
+  Footprints,
+  ArchiveX,
+  ListX,
+} from "lucide-react"
 import type { LucideIcon } from "lucide-react"
+import { useState } from "react"
 import { Reveal } from "./reveal"
 
-interface ProblemProps {
-  onQuizOpen: () => void
-}
-
-type ProblemCard = {
-  icon: LucideIcon
+type ScenarioCard = {
   text: string
+  icon: LucideIcon
 }
 
-const cards: ProblemCard[] = [
+const topRow: ScenarioCard[] = [
   {
-    icon: ListX,
-    text: "38 tasks in Todoist you'll never touch",
+    text: "Being completely paralyzed at 10 AM because you have a single Zoom meeting at 3 PM.",
+    icon: Clock,
   },
   {
-    icon: Palette,
-    text: "7 minutes picking a project color in Notion",
+    text: "Spending 4 hours building the perfect Notion workspace, then never opening it again.",
+    icon: Layers,
   },
   {
-    icon: Frown,
-    text: "A to-do list that makes you feel worse, not better",
+    text: "Needing 3 weeks of mental preparation to reply to a simple 2-minute email.",
+    icon: Mail,
+  },
+  {
+    text: "Currently having 86 browser tabs open because 'out of sight is completely out of mind'.",
+    icon: Monitor,
+  },
+  {
+    text: "Taking 45 minutes to pick the perfect Spotify playlist for a 10-minute task.",
+    icon: Music,
+  },
+  {
+    text: "'Resting' on the couch but actually just being eaten alive by the guilt of things you aren't doing.",
+    icon: BatteryWarning,
   },
 ]
 
-export function Problem({ onQuizOpen }: ProblemProps) {
+const bottomRow: ScenarioCard[] = [
+  {
+    text: "Reading a message from the notification bar to avoid the 'Seen' receipt, then forgetting it for a month.",
+    icon: MessageSquareOff,
+  },
+  {
+    text: "29 days of total paralysis, followed by 12 hours of god-tier hyperfocus right before the deadline.",
+    icon: Zap,
+  },
+  {
+    text: "Buying a $100 premium planner thinking *this* will finally fix your brain. (Abandoned on Day 3).",
+    icon: BookOpen,
+  },
+  {
+    text: "Going to the kitchen for water, reorganizing the spice rack, and returning to your desk with no water.",
+    icon: Footprints,
+  },
+  {
+    text: "Moving a file into a neatly named folder, which means it now ceases to exist in your universe.",
+    icon: ArchiveX,
+  },
+  {
+    text: "Staring at a perfectly structured to-do list that no longer brings clarity, only intense shame.",
+    icon: ListX,
+  },
+]
+
+function MarqueeCard({ icon: Icon, text }: ScenarioCard) {
+  return (
+    <div className="w-[350px] sm:w-[400px] flex-shrink-0 bg-white/5 border border-white/10 backdrop-blur-md rounded-2xl p-6 shadow-xl">
+      <Icon
+        className="h-6 w-6 mb-4 text-[#D4845A]"
+        strokeWidth={1.75}
+        aria-hidden="true"
+      />
+      <p className="text-gray-300 font-medium leading-relaxed text-sm sm:text-base">
+        {text}
+      </p>
+    </div>
+  )
+}
+
+function MarqueeRow({
+  cards,
+  direction,
+  paused,
+}: {
+  cards: ScenarioCard[]
+  direction: "left" | "right"
+  paused: boolean
+}) {
+  const doubled = [...cards, ...cards]
+  const animClass =
+    direction === "left" ? "animate-marquee-left" : "animate-marquee-right"
+
+  return (
+    <div className="flex overflow-hidden w-full">
+      <div
+        className={`flex gap-5 ${animClass}`}
+        style={{ width: "max-content", animationPlayState: paused ? "paused" : "running" }}
+      >
+        {doubled.map((card, i) => (
+          <MarqueeCard key={i} {...card} />
+        ))}
+      </div>
+    </div>
+  )
+}
+
+export function Problem() {
+  const [paused, setPaused] = useState(false)
+
   return (
     <section
       aria-labelledby="problem-heading"
-      className="relative z-10 w-full overflow-hidden rounded-t-[2.5rem] border-t border-white/10 bg-[#2D2A26] pb-24 pt-32 shadow-[0_-30px_60px_rgba(0,0,0,0.2)]"
+      className="relative z-10 w-full overflow-hidden border-t border-white/10 bg-[#2D2A26] pb-24 pt-32 shadow-[0_-30px_60px_rgba(0,0,0,0.2)]"
     >
-      {/* Subtle warm light bleed at the very top edge — sells the "glass edge" */}
+      {/* Warm light bleed at the very top edge */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"
       />
 
-      {/* Soft terracotta/sage ambient glows on the dark pane */}
+      {/* Ambient glows */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-40 left-1/4 h-[28rem] w-[28rem] -translate-x-1/2 rounded-full bg-[#D4845A]/10 blur-[120px]"
@@ -48,6 +143,7 @@ export function Problem({ onQuizOpen }: ProblemProps) {
         className="pointer-events-none absolute -bottom-32 right-0 h-[24rem] w-[24rem] rounded-full bg-[#8BAB8D]/10 blur-[120px]"
       />
 
+      {/* Header */}
       <div className="relative mx-auto max-w-6xl px-6">
         <Reveal>
           <div className="mb-5 flex justify-center">
@@ -69,90 +165,22 @@ export function Problem({ onQuizOpen }: ProblemProps) {
 
         <Reveal delay={160}>
           <p className="mx-auto mt-5 max-w-xl text-pretty text-center text-base leading-relaxed text-[#FFF8F0]/60 sm:text-lg">
-            {
-              "Every productivity app was built for neurotypical brains. Then we wonder why nothing sticks."
-            }
+            {"Every productivity app was built for neurotypical brains. Then we wonder why nothing sticks."}
           </p>
         </Reveal>
-
-        {/* Glassmorphism problem cards */}
-        <ul
-          role="list"
-          className="mx-auto mt-16 grid max-w-5xl grid-cols-1 gap-5 md:grid-cols-3 md:gap-6"
-        >
-          {cards.map(({ icon: Icon, text }, i) => (
-            <Reveal
-              key={text}
-              as="li"
-              delay={260 + i * 140}
-              className="list-none"
-            >
-              <article className="group relative flex h-full flex-col items-start gap-5 overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.07]">
-                {/* Icon chip */}
-                <span
-                  aria-hidden="true"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#D4845A]/25 bg-[#D4845A]/10 transition-colors duration-300 group-hover:border-[#D4845A]/40 group-hover:bg-[#D4845A]/15"
-                >
-                  <Icon
-                    className="h-5 w-5"
-                    style={{ color: "#D4845A" }}
-                    strokeWidth={1.75}
-                  />
-                </span>
-
-                <p className="text-pretty text-base font-medium leading-relaxed text-[#FFF8F0]/90 sm:text-lg">
-                  {text}
-                </p>
-
-                {/* Subtle inner highlight on the top edge of each card */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent"
-                />
-              </article>
-            </Reveal>
-          ))}
-        </ul>
-
-        {/* Quiz Callout band */}
-        <Reveal delay={680}>
-          <div className="relative mx-auto mt-16 w-full max-w-5xl overflow-hidden rounded-2xl border border-white/15 bg-white/10 px-6 py-7 backdrop-blur-md sm:px-8 sm:py-8">
-            {/* Top edge highlight */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent"
-            />
-
-            <div className="flex flex-col items-center justify-between gap-6 text-center sm:flex-row sm:text-left">
-              <div className="flex flex-col gap-1.5 sm:max-w-md">
-                <span className="inline-flex w-fit items-center gap-1.5 self-center text-xs font-semibold uppercase tracking-[0.18em] text-[#8BAB8D] sm:self-start">
-                  <Sparkles className="h-3 w-3" aria-hidden="true" />
-                  60-second quiz
-                </span>
-                <h3 className="text-pretty text-xl font-semibold tracking-tight text-[#FFF8F0] sm:text-2xl">
-                  {"Struggling with these? "}
-                  <span style={{ color: "#D4845A" }}>Find out why.</span>
-                </h3>
-                <p className="text-sm leading-relaxed text-[#FFF8F0]/60">
-                  {
-                    "It's not laziness — it's just how your brain is wired. Get a quick read on yours."
-                  }
-                </p>
-              </div>
-
-              <button
-                type="button"
-                onClick={onQuizOpen}
-                className="inline-flex shrink-0 items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#D4845A]/20 transition-all duration-300 ease-out hover:scale-[1.03] hover:shadow-xl hover:shadow-[#D4845A]/30 focus:outline-none focus:ring-2 focus:ring-[#D4845A]/60 focus:ring-offset-2 focus:ring-offset-[#2D2A26] active:scale-[1.01]"
-                style={{ backgroundColor: "#D4845A" }}
-              >
-                <Brain className="h-4 w-4" aria-hidden="true" />
-                Take the 1-Min ADHD Brain Quiz
-              </button>
-            </div>
-          </div>
-        </Reveal>
       </div>
+
+      {/* Double Infinite Marquee */}
+      <Reveal delay={240}>
+        <div
+          className="mt-16 overflow-hidden w-full flex flex-col gap-6 py-10 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+        >
+          <MarqueeRow cards={topRow} direction="left" paused={paused} />
+          <MarqueeRow cards={bottomRow} direction="right" paused={paused} />
+        </div>
+      </Reveal>
     </section>
   )
 }
