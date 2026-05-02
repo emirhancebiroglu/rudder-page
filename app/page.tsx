@@ -6,6 +6,7 @@ import { Hero } from "@/components/hero"
 import { Problem } from "@/components/problem"
 import { FeaturesStickyScroll } from "@/components/ui/FeaturesStickyScroll"
 import { Pricing } from "@/components/ui/Pricing"
+import { FoundersNote } from "@/components/ui/FoundersNote"
 import { Footer } from "@/components/footer"
 import { FloatingQuiz } from "@/components/ui/FloatingQuiz"
 import { WaitlistSuccessModal } from "@/components/waitlist-success-modal"
@@ -99,6 +100,7 @@ export default function Page() {
         </motion.div>
       </div>
       <Pricing />
+      <FoundersNote />
       <Footer />
 
       <FloatingQuiz />
