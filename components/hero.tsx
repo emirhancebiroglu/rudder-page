@@ -44,7 +44,7 @@ export function Hero({ onWaitlistSuccess }: HeroProps) {
             </h1>
 
             <p className="mt-5 max-w-md text-pretty text-lg leading-relaxed text-muted-foreground">
-              No priorities. No folders. No Pomodoro. Just this one thing, now.
+              Stop staring at endless lists. Rudder shows you one task at a time, uses AI to unstick you when you freeze, and quietly buries the tasks you ignore.
             </p>
 
             <form
@@ -100,10 +100,10 @@ export function Hero({ onWaitlistSuccess }: HeroProps) {
 }
 
 const ADHD_TASKS = [
-  { id: "t1", text: "Call the dentist to schedule a cleaning", themeColor: "#D4845A" },
-  { id: "t2", text: "Reply to Sarah's email", themeColor: "#8BAB8D" },
-  { id: "t3", text: "Cancel that free trial", themeColor: "#E8B84B" },
-  { id: "t4", text: "Drink a glass of water", themeColor: "#C75C5C" },
+  { id: "t1", text: "Fold the laundry that's been in the basket for 3 days", themeColor: "#D4845A" },
+  { id: "t2", text: "Open the email you've been avoiding all week", themeColor: "#8BAB8D" },
+  { id: "t3", text: "Wash the dishes piling up in the sink", themeColor: "#E8B84B" },
+  { id: "t4", text: "Pay that one bill before it's overdue", themeColor: "#C75C5C" },
 ]
 
 const CARD_OFFSET = 20
@@ -178,7 +178,7 @@ function OtatCard() {
               {/* Card body */}
               <div className="flex flex-1 flex-col items-center px-8 py-8 text-center sm:px-10 sm:py-10">
                 <p className="shrink-0 text-sm opacity-60" style={{ color: "#2D2A26" }}>
-                  Hey. Here&apos;s your thing.
+                  Right now, it&apos;s just this.
                 </p>
 
                 <div className="flex w-full flex-1 items-center justify-center">

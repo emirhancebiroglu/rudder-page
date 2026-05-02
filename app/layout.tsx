@@ -11,8 +11,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: 'OTAT — One Task At A Time',
   description:
-    'The anti-productivity app for ADHD brains. No priorities. No folders. No Pomodoro. Just this one thing, now.',
-  generator: 'v0.app',
+    'The anti-productivity app for ADHD brains. Stop staring at endless lists. Rudder shows you one task at a time, uses AI to unstick you when you freeze, and quietly buries the tasks you ignore.',
   icons: {
     icon: [
       {
