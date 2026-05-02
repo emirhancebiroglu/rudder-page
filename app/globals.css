@@ -186,6 +186,22 @@
     animation-delay: 1.2s;
   }
 
+  /* Infinite right-to-left marquee. The track contains the items
+     duplicated once, so translating -50% lands seamlessly on the start. */
+  @keyframes marquee-x {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .animate-marquee {
+    animation: marquee-x 40s linear infinite;
+    will-change: transform;
+  }
+
   /* Modal entrance: backdrop fade + card scale-in */
   @keyframes backdrop-fade-in {
     from {
@@ -222,7 +238,8 @@
     .animate-float-slow,
     .animate-float-slower,
     .animate-backdrop-in,
-    .animate-modal-in {
+    .animate-modal-in,
+    .animate-marquee {
       animation: none;
       opacity: 1;
       transform: none;
