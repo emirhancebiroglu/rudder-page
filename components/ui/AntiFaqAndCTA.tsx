@@ -1,0 +1,134 @@
+"use client"
+
+import { useState } from "react"
+import { AnimatePresence, motion } from "framer-motion"
+import { Plus, Minus } from "lucide-react"
+import { WaitlistForm } from "@/components/ui/WaitlistForm"
+
+const FAQ_ITEMS = [
+  {
+    id: "faq-1",
+    question: "Will this sync with my Google Calendar or Notion?",
+    answer:
+      "No. Traditional integrations just copy your guilt from one app to another. Rudder is intentionally isolated. It's a walled garden for your present focus.",
+  },
+  {
+    id: "faq-2",
+    question: "What if a critically important task goes to the Graveyard?",
+    answer:
+      "If you've ignored a task for 7 days, staring at it won't help. The Graveyard forces a reset. It removes the task from your line of sight to eliminate shame. You can always revive it later.",
+  },
+  {
+    id: "faq-3",
+    question: "Are there daily streaks or badges to keep me motivated?",
+    answer:
+      "Never. For ADHD brains, breaking a 30-day streak is devastating and leads to abandoning the app entirely. We use 7-day rolling momentum. One bad day won't ruin your progress.",
+  },
+  {
+    id: "faq-4",
+    question: "Can my therapist read my private tasks?",
+    answer:
+      "Absolutely not. The Coach Add-on only shares anonymized behavioral trends (e.g., 'Ignored 4 tasks on Tuesday', 'Momentum at 60%'). The actual content of your tasks remains strictly private.",
+  },
+]
+
+interface FaqItemProps {
+  question: string
+  answer: string
+  isOpen: boolean
+  onToggle: () => void
+}
+
+function FaqItem({ question, answer, isOpen, onToggle }: FaqItemProps) {
+  return (
+    <div className="border-b border-gray-200">
+      <button
+        type="button"
+        onClick={onToggle}
+        className="flex w-full items-center justify-between py-6 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4845A]/40"
+        aria-expanded={isOpen}
+      >
+        <span className="text-lg font-bold text-[#2D2A26] md:text-xl pr-8">{question}</span>
+        <span className="shrink-0 text-[#D4845A] transition-transform duration-300">
+          {isOpen ? (
+            <Minus className="h-5 w-5" aria-hidden="true" />
+          ) : (
+            <Plus className="h-5 w-5" aria-hidden="true" />
+          )}
+        </span>
+      </button>
+
+      <AnimatePresence initial={false}>
+        {isOpen && (
+          <motion.div
+            key="content"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+            className="overflow-hidden"
+          >
+            <p className="pb-6 text-base leading-relaxed text-[#2D2A26]/70">{answer}</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}
+
+export function AntiFaqAndCTA() {
+  const [openIndex, setOpenIndex] = useState<number | null>(null)
+
+  return (
+    <>
+      {/* Anti-FAQ Section */}
+      <section className="bg-[#FFF8F0] py-24">
+        <div className="mx-auto max-w-3xl px-6">
+          <h2 className="mb-12 text-center text-3xl font-bold text-[#2D2A26] md:text-4xl">
+            The Anti-FAQ.
+          </h2>
+
+          <div className="border-t border-gray-200">
+            {FAQ_ITEMS.map((item, index) => (
+              <FaqItem
+                key={item.id}
+                question={item.question}
+                answer={item.answer}
+                isOpen={openIndex === index}
+                onToggle={() => setOpenIndex(openIndex === index ? null : index)}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Bottom CTA + Footer Section */}
+      <section className="bg-[#2D2A26] py-16">
+        <div className="mx-auto max-w-3xl px-6 text-center">
+          <h2 className="mb-4 text-4xl font-bold text-white md:text-5xl">
+            Ready to stop feeling guilty?
+          </h2>
+          <p className="mb-10 text-gray-300">
+            Join the waitlist. Get early access. Pay $0 for the core app, forever.
+          </p>
+          <div className="mx-auto max-w-md">
+            <WaitlistForm variant="dark" />
+          </div>
+
+          <div className="mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between text-sm">
+            <div className="flex flex-col items-center md:items-start gap-1 mb-6 md:mb-0">
+              <span className="font-bold text-[#D4845A]">Rudder</span>
+              <span className="text-gray-400">Built for people with ADHD.</span>
+            </div>
+            <div className="flex gap-6">
+              <a href="#" className="text-gray-400 hover:text-white transition-colors">X (Twitter)</a>
+              <a href="#" className="text-gray-400 hover:text-white transition-colors">TikTok</a>
+              <a href="#" className="text-gray-400 hover:text-white transition-colors">Privacy</a>
+              <a href="#" className="text-gray-400 hover:text-white transition-colors">Terms</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  )
+}

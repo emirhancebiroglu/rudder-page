@@ -1,29 +1,15 @@
 "use client"
 
-import type React from "react"
 import { useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
-import { Check, Loader2, X } from "lucide-react"
+import { Check, X } from "lucide-react"
+import { WaitlistForm } from "@/components/ui/WaitlistForm"
 
 interface HeroProps {
-  onWaitlistSuccess: () => void
+  onWaitlistSuccess?: () => void
 }
 
 export function Hero({ onWaitlistSuccess }: HeroProps) {
-  const [email, setEmail] = useState("")
-  const [isSubmitting, setIsSubmitting] = useState(false)
-
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault()
-    if (!email || isSubmitting) return
-    setIsSubmitting(true)
-    // Simulate network request — replace with real API call when ready
-    await new Promise((resolve) => setTimeout(resolve, 1000))
-    setIsSubmitting(false)
-    setEmail("")
-    onWaitlistSuccess()
-  }
-
   return (
     <section className="relative w-full bg-background">
       <div className="mx-auto max-w-6xl px-6 py-20 md:py-28 lg:py-32">
@@ -47,39 +33,9 @@ export function Hero({ onWaitlistSuccess }: HeroProps) {
               Stop staring at endless lists. Rudder shows you one task at a time, uses AI to unstick you when you freeze, and quietly buries the tasks you ignore.
             </p>
 
-            <form
-              onSubmit={handleSubmit}
-              className="mt-8 flex w-full max-w-md flex-col gap-3 sm:flex-row"
-              aria-label="Join the waitlist"
-            >
-              <label htmlFor="hero-email-input" className="sr-only">
-                Email address
-              </label>
-              <input
-                id="hero-email-input"
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter your email"
-                className="h-12 flex-1 rounded-xl border border-border bg-card px-4 text-base text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 transition-colors"
-              />
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                aria-busy={isSubmitting}
-                className="inline-flex h-12 min-w-[160px] items-center justify-center gap-2 rounded-xl bg-primary px-6 text-base font-medium text-primary-foreground shadow-sm transition-all duration-300 ease-out hover:scale-[1.05] hover:bg-primary/95 hover:shadow-lg hover:shadow-primary/30 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:ring-offset-2 focus:ring-offset-background active:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-75 disabled:hover:scale-100"
-              >
-                {isSubmitting ? (
-                  <>
-                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                    <span>Joining…</span>
-                  </>
-                ) : (
-                  "Join the waitlist"
-                )}
-              </button>
-            </form>
+            <div className="mt-8 w-full max-w-md">
+              <WaitlistForm variant="light" onSuccess={onWaitlistSuccess} />
+            </div>
 
             <p className="mt-4 text-sm text-muted-foreground">
               Built by someone with ADHD.

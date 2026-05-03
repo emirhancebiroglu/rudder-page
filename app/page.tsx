@@ -1,18 +1,15 @@
 "use client"
 
-import { useRef, useState } from "react"
+import { useRef } from "react"
 import { motion, useScroll, useSpring, useTransform } from "framer-motion"
 import { Hero } from "@/components/hero"
 import { Problem } from "@/components/problem"
 import { FeaturesStickyScroll } from "@/components/ui/FeaturesStickyScroll"
 import { Pricing } from "@/components/ui/Pricing"
 import { FoundersNote } from "@/components/ui/FoundersNote"
-import { Footer } from "@/components/footer"
+import { AntiFaqAndCTA } from "@/components/ui/AntiFaqAndCTA"
 import { FloatingQuiz } from "@/components/ui/FloatingQuiz"
-import { WaitlistSuccessModal } from "@/components/waitlist-success-modal"
-
 export default function Page() {
-  const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false)
 
   /**
    * Linear-style "Stacking Card Parallax Reveal"
@@ -78,7 +75,7 @@ export default function Page() {
             }}
             className="h-full w-full will-change-transform"
           >
-            <Hero onWaitlistSuccess={() => setIsSuccessModalOpen(true)} />
+            <Hero />
           </motion.div>
         </section>
 
@@ -101,15 +98,11 @@ export default function Page() {
       </div>
       <Pricing />
       <FoundersNote />
-      <Footer />
+      <AntiFaqAndCTA />
 
       <FloatingQuiz />
 
-      {/* Waitlist Success Modal */}
-      <WaitlistSuccessModal
-        open={isSuccessModalOpen}
-        onClose={() => setIsSuccessModalOpen(false)}
-      />
+
     </main>
   )
 }

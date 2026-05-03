@@ -1,6 +1,7 @@
 "use client"
 
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
+import { createPortal } from "react-dom"
 import { PartyPopper, X } from "lucide-react"
 
 interface WaitlistSuccessModalProps {
@@ -18,6 +19,8 @@ export function WaitlistSuccessModal({
 }: WaitlistSuccessModalProps) {
   const dialogRef = useRef<HTMLDivElement>(null)
   const closeBtnRef = useRef<HTMLButtonElement>(null)
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => { setMounted(true) }, [])
 
   // Lock body scroll, focus the modal, and listen for ESC to close.
   useEffect(() => {
@@ -43,13 +46,13 @@ export function WaitlistSuccessModal({
     }
   }, [open, onClose])
 
-  if (!open) return null
+  if (!open || !mounted) return null
 
   const tweetHref = `https://twitter.com/intent/tweet?text=${encodeURIComponent(
     shareText,
   )}&url=${encodeURIComponent(shareUrl)}`
 
-  return (
+  return createPortal(
     <div
       aria-hidden={!open}
       className="fixed inset-0 z-50 flex items-center justify-center px-4 py-6"
@@ -140,7 +143,8 @@ export function WaitlistSuccessModal({
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }
 
