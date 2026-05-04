@@ -22,9 +22,9 @@ const caveat = Caveat({
 })
 
 export const metadata: Metadata = {
-  title: 'OTAT — One Task At A Time',
+  title: 'Rudder — The anti-productivity app for ADHD brains.',
   description:
-    'The anti-productivity app for ADHD brains. Stop staring at endless lists. Rudder shows you one task at a time, uses AI to unstick you when you freeze, and quietly buries the tasks you ignore.',
+    'Stop staring at endless lists. Rudder shows you one task at a time, uses AI to unstick you, and quietly buries the tasks you ignore.',
   icons: {
     icon: [
       {
