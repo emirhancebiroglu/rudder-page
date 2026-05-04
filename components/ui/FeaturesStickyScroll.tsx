@@ -76,33 +76,33 @@ export function FeaturesStickyScroll() {
     <section
       id="how-it-works"
       aria-labelledby="sticky-features-heading"
-      className="relative bg-[#FFF8F0] px-6 py-24 sm:py-28 md:py-32"
+      className="relative bg-[#FFF8F0] px-6 py-16 sm:py-24 md:py-32"
     >
       {/* Section Heading */}
       <h2
         id="sticky-features-heading"
-        className="mx-auto max-w-3xl text-center text-3xl font-bold tracking-tight text-[#2D2A26] text-balance sm:text-4xl md:text-5xl lg:text-6xl"
+        className="mx-0 md:mx-auto max-w-3xl text-left md:text-center text-3xl font-bold tracking-tight text-[#2D2A26] text-balance sm:text-4xl md:text-5xl lg:text-6xl"
       >
         How Rudder fights back.
       </h2>
-      <p className="mx-auto mt-5 max-w-xl text-center text-base leading-relaxed text-gray-600 text-pretty sm:text-lg">
+      <p className="mx-0 md:mx-auto mt-5 max-w-xl text-left md:text-center text-base leading-relaxed text-gray-600 text-pretty sm:text-lg">
         Five quiet systems working underneath every swipe — designed for
         brains that resist productivity by force.
       </p>
 
       {/* ─── Mobile: simple vertical stack ───────────────────────────────── */}
-      <div className="mx-auto mt-16 flex max-w-xl flex-col gap-20 md:hidden">
+      <div className="mx-auto mt-10 flex max-w-xl flex-col gap-10 md:mt-16 md:gap-20 md:hidden">
         {features.map((f) => (
-          <div key={f.title} className="flex flex-col gap-8">
-            <div>
-              <h3 className="text-2xl font-bold tracking-tight text-[#2D2A26] text-balance">
+          <div key={f.title} className="flex flex-col gap-6 md:flex-row md:gap-8 pb-4 border-b border-[#2D2A26]/5">
+            <div className="flex-1">
+              <h3 className="text-left text-2xl font-bold tracking-tight text-[#2D2A26] text-balance">
                 {f.title}
               </h3>
-              <p className="mt-3 text-base leading-relaxed text-gray-600 text-pretty">
+              <p className="mt-3 text-left text-base leading-relaxed text-gray-600 text-pretty">
                 {f.description}
               </p>
             </div>
-            <div>{f.visual}</div>
+            <div className="flex-1">{f.visual}</div>
           </div>
         ))}
       </div>
@@ -271,8 +271,8 @@ function UnstickEngineVisual() {
   ]
   return (
     <MockupShell>
-      <div className="relative rounded-[2rem] border border-[#2D2A26]/8 bg-white p-6 shadow-[0_30px_70px_-20px_rgba(45,42,38,0.18)]">
-        <div className="rounded-2xl border border-[#2D2A26]/8 bg-[#FFF8F0]/60 p-5">
+      <div className="relative rounded-[2rem] border border-[#2D2A26]/8 bg-white p-4 sm:p-6 shadow-[0_30px_70px_-20px_rgba(45,42,38,0.18)]">
+        <div className="rounded-2xl border border-[#2D2A26]/8 bg-[#FFF8F0]/60 p-4 sm:p-5">
           <p className="text-base font-semibold leading-snug text-[#2D2A26]">
             Call the dentist.
           </p>
@@ -282,7 +282,7 @@ function UnstickEngineVisual() {
           </p>
         </div>
 
-        <div className="relative mt-5 overflow-hidden rounded-2xl border border-[#D4845A]/25 bg-gradient-to-br from-[#D4845A]/8 via-[#D4845A]/5 to-transparent p-5">
+        <div className="relative mt-5 overflow-hidden rounded-2xl border border-[#D4845A]/25 bg-gradient-to-br from-[#D4845A]/8 via-[#D4845A]/5 to-transparent p-4 sm:p-5">
           <div
             aria-hidden
             className="pointer-events-none absolute -top-12 -right-12 h-32 w-32 rounded-full bg-[#D4845A]/15 blur-3xl"
@@ -298,12 +298,12 @@ function UnstickEngineVisual() {
               {steps.map((step, i) => (
                 <li
                   key={step}
-                  className="flex items-start gap-3 rounded-lg border border-white/60 bg-white/70 px-3 py-2.5 backdrop-blur-sm"
+                  className="flex items-start gap-3 rounded-lg border border-white/60 bg-white/70 px-2.5 py-2 backdrop-blur-sm"
                 >
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#D4845A] text-[10px] font-bold text-white">
+                  <span className="mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-[#D4845A] text-[9px] sm:text-[10px] font-bold text-white">
                     {i + 1}
                   </span>
-                  <span className="text-sm leading-relaxed text-[#2D2A26]">
+                  <span className="text-[13px] sm:text-sm leading-relaxed text-[#2D2A26]">
                     {step}
                   </span>
                 </li>
@@ -319,7 +319,7 @@ function UnstickEngineVisual() {
 function GraveyardVisual() {
   return (
     <MockupShell>
-      <div className="relative h-[360px] w-full">
+      <div className="relative h-[220px] sm:h-[240px] md:h-[280px] w-full">
         {/* Bottom-most fading card */}
         <div className="absolute inset-x-8 top-24 rounded-2xl border border-[#2D2A26]/6 bg-white p-5 opacity-20 shadow-sm">
           <p className="text-sm text-[#2D2A26] line-through decoration-[#2D2A26]/30">

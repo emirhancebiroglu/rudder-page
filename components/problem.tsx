@@ -79,9 +79,9 @@ const bottomRow: ScenarioCard[] = [
 
 function MarqueeCard({ icon: Icon, text }: ScenarioCard) {
   return (
-    <div className="w-[350px] sm:w-[400px] flex-shrink-0 bg-white/5 border border-white/10 backdrop-blur-md rounded-2xl p-6 shadow-xl">
+    <div className="w-[280px] sm:w-[350px] md:w-[400px] flex-shrink-0 bg-white/5 border border-white/10 backdrop-blur-md rounded-2xl p-5 sm:p-6 shadow-xl">
       <Icon
-        className="h-6 w-6 mb-4 text-[#D4845A]"
+        className="h-5 w-5 mb-3 sm:h-6 sm:w-6 sm:mb-4 text-[#D4845A]"
         strokeWidth={1.75}
         aria-hidden="true"
       />
@@ -107,8 +107,8 @@ function MarqueeRow({
 
   return (
     <div className="flex overflow-hidden w-full">
-      <div
-        className={`flex gap-5 ${animClass}`}
+<div
+          className={`flex gap-4 sm:gap-5 ${animClass}`}
         style={{ width: "max-content", animationPlayState: paused ? "paused" : "running" }}
       >
         {doubled.map((card, i) => (
@@ -125,7 +125,7 @@ export function Problem() {
   return (
     <section
       aria-labelledby="problem-heading"
-      className="relative z-10 w-full overflow-hidden border-t border-white/10 bg-[#2D2A26] pb-24 pt-32 shadow-[0_-30px_60px_rgba(0,0,0,0.2)]"
+      className="relative z-10 w-full overflow-hidden border-t border-white/10 bg-[#2D2A26] py-16 sm:py-24 md:py-32 shadow-[0_-30px_60px_rgba(0,0,0,0.2)]"
     >
       {/* Warm light bleed at the very top edge */}
       <div

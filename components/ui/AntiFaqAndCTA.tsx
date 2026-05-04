@@ -83,7 +83,7 @@ export function AntiFaqAndCTA() {
   return (
     <>
       {/* Anti-FAQ Section */}
-      <section className="bg-[#FFF8F0] py-24">
+      <section className="bg-[#FFF8F0] py-16 sm:py-24 md:py-32">
         <div className="mx-auto max-w-3xl px-6">
           <h2 className="mb-12 text-center text-3xl font-bold text-[#2D2A26] md:text-4xl">
             The Anti-FAQ.
@@ -104,7 +104,7 @@ export function AntiFaqAndCTA() {
       </section>
 
       {/* Bottom CTA + Footer Section */}
-      <section className="bg-[#2D2A26] py-16">
+      <section className="bg-[#2D2A26] py-16 sm:py-24 md:py-32 pb-safe">
         <div className="mx-auto max-w-3xl px-6 text-center">
           <h2 className="mb-4 text-4xl font-bold text-white md:text-5xl">
             Ready to stop feeling guilty?

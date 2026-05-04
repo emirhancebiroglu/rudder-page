@@ -38,7 +38,7 @@ export function Pricing() {
     <section
       id="pricing"
       aria-labelledby="pricing-heading"
-      className="relative z-20 -mt-24 sm:-mt-32 rounded-t-[2.5rem] sm:rounded-t-[3rem] bg-[#FFF8F0] px-6 pt-32 pb-16 shadow-[0_-30px_60px_-40px_rgba(0,0,0,0.1)]"
+      className="relative z-20 -mt-24 sm:-mt-32 rounded-t-[2.5rem] sm:rounded-t-[3rem] bg-[#FFF8F0] px-6 pt-32 pb-16 sm:py-24 md:py-32 shadow-[0_-30px_60px_-40px_rgba(0,0,0,0.1)]"
     >
       {/* Header */}
       <motion.h2
@@ -70,14 +70,14 @@ export function Pricing() {
           whileInView="visible"
           viewport={{ once: true, margin: "-60px" }}
           variants={fadeUp}
-          className="bg-white/50 border border-black/5 rounded-3xl p-8 flex flex-col"
+          className="bg-white/50 border border-black/5 rounded-3xl p-6 sm:p-10 flex flex-col"
         >
           <div className="mb-6">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#2D2A26]/40 mb-4">
               Free
             </p>
             <div className="flex items-end gap-2">
-              <span className="text-5xl font-bold tracking-tight text-[#2D2A26]">$0</span>
+              <span className="text-4xl sm:text-5xl font-bold tracking-tight text-[#2D2A26]">$0</span>
             </div>
             <p className="text-sm text-gray-500 mt-1">Forever</p>
           </div>
@@ -86,7 +86,7 @@ export function Pricing() {
             Everything you need to escape the endless lists.
           </p>
 
-          <ul className="space-y-3 mb-10 flex-1">
+          <ul className="space-y-4 mb-10 flex-1">
             {freeFeatures.map((feat) => (
               <li key={feat} className="flex items-start gap-3 text-sm text-[#2D2A26]/75">
                 <Check className="h-4 w-4 mt-0.5 shrink-0 text-[#2D2A26]/35" aria-hidden />
@@ -98,7 +98,7 @@ export function Pricing() {
           <button
             type="button"
             onClick={handleJoinClick}
-            className="w-full h-11 rounded-xl border border-[#2D2A26]/20 bg-transparent text-sm font-medium text-[#2D2A26]/70 transition-colors hover:bg-[#2D2A26]/5 hover:border-[#2D2A26]/30 hover:text-[#2D2A26] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D2A26]/30"
+            className="w-full h-14 rounded-xl border border-[#2D2A26]/20 bg-transparent text-base font-bold text-[#2D2A26]/70 transition-colors hover:bg-[#2D2A26]/5 hover:border-[#2D2A26]/30 hover:text-[#2D2A26] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D2A26]/30"
           >
             Join waitlist
           </button>
@@ -111,7 +111,7 @@ export function Pricing() {
           whileInView="visible"
           viewport={{ once: true, margin: "-60px" }}
           variants={fadeUp}
-          className="relative bg-white border-2 border-[#D4845A] rounded-3xl p-8 shadow-[0_8px_30px_rgba(212,132,90,0.2)] flex flex-col"
+          className="relative bg-white border-2 border-[#D4845A] rounded-3xl p-6 sm:p-10 shadow-[0_8px_30px_rgba(212,132,90,0.2)] flex flex-col"
         >
           {/* Most Popular badge */}
           <span className="absolute top-5 right-5 rounded-full bg-[#D4845A]/10 px-3 py-1 text-[11px] font-semibold text-[#D4845A]">
@@ -123,7 +123,7 @@ export function Pricing() {
               Pro
             </p>
             <div className="flex items-end gap-2">
-              <span className="text-5xl font-bold tracking-tight text-[#2D2A26]">$5</span>
+              <span className="text-4xl sm:text-5xl font-bold tracking-tight text-[#2D2A26]">$5</span>
             </div>
             <p className="text-sm text-gray-500 mt-1">per month. Cancel anytime.</p>
           </div>
@@ -132,7 +132,7 @@ export function Pricing() {
             The ultimate toolkit for your executive functions.
           </p>
 
-          <ul className="space-y-3 mb-10 flex-1">
+          <ul className="space-y-4 mb-10 flex-1">
             {proFeatures.map((feat) => (
               <li key={feat} className="flex items-start gap-3 text-sm text-[#2D2A26]/75">
                 <Check className="h-4 w-4 mt-0.5 shrink-0 text-[#D4845A]" aria-hidden />
@@ -144,7 +144,7 @@ export function Pricing() {
           <button
             type="button"
             onClick={handleJoinClick}
-            className="w-full h-11 rounded-xl bg-[#D4845A] text-sm font-semibold text-white shadow-md shadow-[#D4845A]/25 transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4845A]/50"
+            className="w-full h-14 rounded-xl bg-[#D4845A] text-base font-bold text-white shadow-md shadow-[#D4845A]/25 transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4845A]/50"
           >
             Join waitlist
           </button>
@@ -157,19 +157,21 @@ export function Pricing() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-60px" }}
         transition={{ delay: 0.2, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="relative mx-auto max-w-4xl bg-[#8BAB8D]/10 border border-[#8BAB8D]/20 rounded-2xl p-4 flex items-center justify-between mt-8 gap-4"
+        className="relative mx-auto max-w-4xl bg-white border border-[#8BAB8D]/20 rounded-2xl p-6 sm:p-8 mt-8"
       >
-        <div className="min-w-0">
-          <p className="text-sm font-semibold text-[#2D2A26]">
-            Working with an ADHD Coach or Therapist?
-          </p>
-          <p className="text-xs text-[#2D2A26]/60 mt-0.5 leading-relaxed">
-            Share anonymized behavioral patterns (not your actual tasks) directly to their dashboard.
-          </p>
+        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+          <div className="flex-1">
+            <p className="text-lg font-bold leading-tight text-[#2D2A26]">
+              Working with an ADHD Coach or Therapist?
+            </p>
+            <p className="text-sm leading-relaxed text-[#2D2A26]/60 mt-2">
+              Share anonymized behavioral patterns (not your actual tasks) directly to their dashboard.
+            </p>
+          </div>
+          <span className="shrink-0 self-start rounded-full bg-[#8BAB8D]/10 text-[#8BAB8D] border border-[#8BAB8D]/20 px-3 py-1 text-[10px] font-bold uppercase">
+            + $3/mo Add-on
+          </span>
         </div>
-        <span className="shrink-0 rounded-full bg-[#8BAB8D]/20 border border-[#8BAB8D]/30 px-3 py-1.5 text-xs font-semibold text-[#8BAB8D] whitespace-nowrap">
-          + $3/mo Add-on
-        </span>
       </motion.div>
     </section>
   )

@@ -12,7 +12,7 @@ interface HeroProps {
 export function Hero({ onWaitlistSuccess }: HeroProps) {
   return (
     <section className="relative w-full bg-background">
-      <div className="mx-auto max-w-6xl px-6 py-20 md:py-28 lg:py-32">
+      <div className="mx-auto max-w-6xl px-6 py-16 sm:py-24 md:py-28 lg:py-32">
         <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-2 lg:gap-20">
           {/* Column 1 — Copy & CTA */}
           <div
