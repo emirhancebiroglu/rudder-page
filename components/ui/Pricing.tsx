@@ -38,7 +38,7 @@ export function Pricing() {
     <section
       id="pricing"
       aria-labelledby="pricing-heading"
-      className="relative z-20 -mt-24 sm:-mt-32 rounded-t-[2.5rem] sm:rounded-t-[3rem] bg-[#FFF8F0] px-6 pt-32 pb-16 sm:py-24 md:py-32 shadow-[0_-30px_60px_-40px_rgba(0,0,0,0.1)]"
+      className="relative z-20 rounded-t-[2.5rem] lg:rounded-t-[3rem] bg-[#FFF8F0] px-6 pt-20 sm:pt-32 pb-16 sm:py-24 md:py-32 md:-mt-24 lg:-mt-32 shadow-[0_-30px_60px_-40px_rgba(0,0,0,0.1)]"
     >
       {/* Header */}
       <motion.h2
