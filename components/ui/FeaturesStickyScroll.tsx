@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState } from "react"
 import { motion, useMotionValueEvent, useScroll } from "framer-motion"
+import { Reveal } from "@/components/reveal"
 import {
   Check,
   X,
@@ -79,31 +80,37 @@ export function FeaturesStickyScroll() {
       className="relative bg-[#FFF8F0] px-6 py-20 sm:py-28 md:py-36"
     >
       {/* Section Heading */}
-      <h2
-        id="sticky-features-heading"
-        className="mx-auto max-w-3xl text-left md:text-center text-3xl font-bold tracking-tight text-[#2D2A26] text-balance sm:text-4xl md:text-5xl lg:text-6xl"
-      >
-        How Rudder fights back.
-      </h2>
-      <p className="mx-auto mt-5 max-w-xl text-left md:text-center text-base leading-relaxed text-gray-600 text-pretty sm:text-lg">
-        Five quiet systems working underneath every swipe — designed for
-        brains that resist productivity by force.
-      </p>
+      <Reveal as="div" delay={0}>
+        <h2
+          id="sticky-features-heading"
+          className="mx-auto max-w-3xl text-left md:text-center text-3xl font-bold tracking-tight text-[#2D2A26] text-balance sm:text-4xl md:text-5xl lg:text-6xl"
+        >
+          How Rudder fights back.
+        </h2>
+      </Reveal>
+      <Reveal as="div" delay={100}>
+        <p className="mx-auto mt-5 max-w-xl text-left md:text-center text-base leading-relaxed text-gray-600 text-pretty sm:text-lg">
+          Five quiet systems working underneath every swipe — designed for
+          brains that resist productivity by force.
+        </p>
+      </Reveal>
 
       {/* ─── Mobile: simple vertical stack ───────────────────────────────── */}
       <div className="mx-auto mt-10 flex max-w-lg flex-col gap-10 md:mt-16 md:gap-20 md:hidden">
         {features.map((f) => (
-          <div key={f.title} className="flex flex-col gap-6 md:flex-row md:gap-8 pb-4 border-b border-[#2D2A26]/5">
-            <div className="flex-1">
-              <h3 className="text-left text-2xl font-bold tracking-tight text-[#2D2A26] text-balance">
-                {f.title}
-              </h3>
-              <p className="mt-3 text-left text-base leading-relaxed text-gray-600 text-pretty">
-                {f.description}
-              </p>
+          <Reveal key={f.title} as="div" threshold={0.1}>
+            <div className="flex flex-col gap-6 md:flex-row md:gap-8 pb-4 border-b border-[#2D2A26]/5">
+              <div className="flex-1">
+                <h3 className="text-left text-2xl font-bold tracking-tight text-[#2D2A26] text-balance">
+                  {f.title}
+                </h3>
+                <p className="mt-3 text-left text-base leading-relaxed text-gray-600 text-pretty">
+                  {f.description}
+                </p>
+              </div>
+              <div className="flex-1">{f.visual}</div>
             </div>
-            <div className="flex-1">{f.visual}</div>
-          </div>
+          </Reveal>
         ))}
       </div>
 
@@ -114,7 +121,8 @@ export function FeaturesStickyScroll() {
       >
         {/* Left — Sticky text column */}
         <div className="sticky top-0 flex h-screen flex-col justify-center">
-          <div className="relative">
+          <Reveal as="div">
+            <div className="relative">
             {features.map((f, i) => {
               const isActive = i === activeIndex
               return (
@@ -159,20 +167,21 @@ export function FeaturesStickyScroll() {
             </div>
 
           </div>
+          </Reveal>
 
           {/* Step indicators — pinned to bottom of sticky column, never touches text */}
-          <div className="absolute bottom-8 left-0 flex items-center gap-2">
-            {features.map((_, i) => (
-              <span
-                key={i}
-                className={`h-1.5 rounded-full transition-all duration-500 ${
-                  i === activeIndex
-                    ? "w-8 bg-[#D4845A]"
-                    : "w-4 bg-[#2D2A26]/15"
-                }`}
-              />
-            ))}
-          </div>
+            <div className="absolute bottom-8 left-0 flex items-center gap-2">
+              {features.map((_, i) => (
+                <span
+                  key={i}
+                  className={`h-1.5 rounded-full transition-all duration-500 ${
+                    i === activeIndex
+                      ? "w-8 bg-[#D4845A]"
+                      : "w-4 bg-[#2D2A26]/15"
+                  }`}
+                />
+              ))}
+            </div>
         </div>
 
         {/* Right — Scrolling visuals column */}
@@ -191,8 +200,6 @@ export function FeaturesStickyScroll() {
     </section>
   )
 }
-
-// ─── Visual Mockups ───────────────────────────────────────────────────────────
 
 function MockupShell({ children }: { children: React.ReactNode }) {
   return (
