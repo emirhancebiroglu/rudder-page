@@ -117,7 +117,7 @@ export function FeaturesStickyScroll() {
       {/* ─── Desktop: sticky scroll ──────────────────────────────────────── */}
       <div
         ref={containerRef}
-        className="relative mx-auto mt-20 hidden max-w-6xl md:grid md:grid-cols-2 md:gap-12 lg:gap-16"
+        className="relative mx-auto mt-10  hidden max-w-6xl md:grid md:grid-cols-2 md:gap-12 lg:gap-16"
       >
         {/* Left — Sticky text column */}
         <div className="sticky top-0 flex h-screen flex-col justify-center">
