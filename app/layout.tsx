@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Inter, Fraunces, Caveat } from 'next/font/google'
 import './globals.css'
+import { BFCacheGuard } from '@/components/bfcache-guard'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -50,7 +51,18 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${fraunces.variable} ${caveat.variable} bg-background`}>
+      <head>
+        {/* Runs before React hydrates: if the user is back-navigating from
+            the 404, reload immediately so framer-motion's stale scroll
+            listeners never get a chance to render the broken state. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{if(location.pathname==='/'&&sessionStorage.getItem('rudder:from-not-found')==='1'){sessionStorage.removeItem('rudder:from-not-found');location.reload();}}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body className="font-sans antialiased bg-background text-foreground">
+        <BFCacheGuard />
         {children}
       </body>
     </html>
