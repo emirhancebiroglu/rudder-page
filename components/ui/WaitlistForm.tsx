@@ -4,6 +4,7 @@ import type React from "react"
 import { useState } from "react"
 import { Loader2 } from "lucide-react"
 import { WaitlistSuccessModal } from "@/components/waitlist-success-modal"
+import { supabase } from "@/lib/supabase"
 
 interface WaitlistFormProps {
   variant?: "light" | "dark"
@@ -14,12 +15,26 @@ export function WaitlistForm({ variant = "light", onSuccess }: WaitlistFormProps
   const [email, setEmail] = useState("")
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
     if (!email || isSubmitting) return
     setIsSubmitting(true)
-    await new Promise((resolve) => setTimeout(resolve, 1000))
+    setError(null)
+
+    const { error: supabaseError } = await supabase.from("waitlist").insert([{ email }])
+
+    if (supabaseError) {
+      if (supabaseError.code === "23505") {
+        setError("You're already on the list!")
+      } else {
+        setError("Something went wrong. Please try again.")
+      }
+      setIsSubmitting(false)
+      return
+    }
+
     setIsSubmitting(false)
     setEmail("")
     setIsSuccessModalOpen(true)
@@ -50,6 +65,11 @@ export function WaitlistForm({ variant = "light", onSuccess }: WaitlistFormProps
           placeholder="Enter your email"
           className={inputClass}
         />
+        {error && (
+          <p className={variant === "dark" ? "text-sm text-red-400 mt-2" : "text-sm text-red-500 mt-2"}>
+            {error}
+          </p>
+        )}
         <button
           type="submit"
           disabled={isSubmitting}

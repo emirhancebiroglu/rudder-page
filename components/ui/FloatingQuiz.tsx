@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import { Brain, Loader2, PartyPopper, RefreshCcw, X } from "lucide-react"
+import { supabase } from "@/lib/supabase"
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -168,6 +169,7 @@ export function FloatingQuiz() {
   const [step, setStep] = useState(0)
   const [scores, setScores] = useState<Scores>(emptyScores())
   const [email, setEmail] = useState("")
+  const [error, setError] = useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
 
@@ -185,12 +187,28 @@ export function FloatingQuiz() {
     setStep((s) => s + 1)
   }
 
-  async function handleSubmit() {
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault()
     if (!email.trim() || isSubmitting) return
+
+    setError(null)
     setIsSubmitting(true)
-    await new Promise((r) => setTimeout(r, 1500))
+
+    const { error: supabaseError } = await supabase
+      .from("waitlist")
+      .insert([{ email }])
+
+    if (supabaseError) {
+      if (supabaseError.code === "23505") {
+        setError("You're already on the list!")
+      } else {
+        setError("Something went wrong. Please try again.")
+      }
+    } else {
+      setSubmitted(true)
+    }
+
     setIsSubmitting(false)
-    setSubmitted(true)
   }
 
   function handleReset() {
@@ -286,7 +304,7 @@ export function FloatingQuiz() {
                 <div className="h-1 w-full overflow-hidden rounded-full bg-[#2D2A26]/10">
                   <motion.div
                     className="h-full rounded-full bg-[#D4845A]"
-                    initial={{ width: "0%" }}
+                    initial={isDone ? { width: "100%" } : { width: "0%" }}
                     animate={{ width: `${progressPct}%` }}
                     transition={{ duration: 0.4, ease: "easeOut" }}
                   />
@@ -353,20 +371,25 @@ export function FloatingQuiz() {
 
                       {/* Waitlist capture / Success */}
                       {!submitted ? (
-                        <div className="flex flex-col gap-3">
+                        <form onSubmit={handleSubmit} className="flex flex-col gap-3">
                           <p className="text-sm font-medium text-[#2D2A26]">
                             Get early access to Rudder — built for your brain type.
                           </p>
                           <input
                             type="email"
                             value={email}
-                            onChange={(e) => setEmail(e.target.value)}
+                            onChange={(e) => {
+                              setEmail(e.target.value)
+                              setError(null)
+                            }}
                             placeholder="your@email.com"
                             className="w-full rounded-xl border border-[#2D2A26]/15 bg-white px-4 py-3 text-sm text-[#2D2A26] placeholder-[#2D2A26]/30 outline-none transition focus:border-[#D4845A]/60 focus:ring-2 focus:ring-[#D4845A]/20"
                           />
+                          {error && (
+                            <p className="text-sm text-red-500 mt-2">{error}</p>
+                          )}
                           <button
-                            type="button"
-                            onClick={handleSubmit}
+                            type="submit"
                             disabled={!email.trim() || isSubmitting}
                             className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#D4845A] py-3 text-sm font-semibold text-white shadow-md shadow-[#D4845A]/25 transition-all hover:bg-[#c4734a] disabled:cursor-not-allowed disabled:opacity-40"
                           >
@@ -379,7 +402,7 @@ export function FloatingQuiz() {
                               "Join Waitlist"
                             )}
                           </button>
-                        </div>
+                        </form>
                       ) : (
                         <div className="flex flex-col items-center">
                           {/* Icon */}
