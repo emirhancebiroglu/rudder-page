@@ -1,6 +1,6 @@
 "use client"
 
-import { useRef } from "react"
+import { useRef, useState, useEffect } from "react"
 import { motion, useScroll, useSpring, useTransform } from "framer-motion"
 import { Hero } from "@/components/hero"
 import { Problem } from "@/components/problem"
@@ -9,6 +9,19 @@ import { Pricing } from "@/components/ui/Pricing"
 import { FoundersNote } from "@/components/ui/FoundersNote"
 import { AntiFaqAndCTA } from "@/components/ui/AntiFaqAndCTA"
 import { FloatingQuiz } from "@/components/ui/FloatingQuiz"
+
+function useMediaQuery(query: string) {
+  const [matches, setMatches] = useState(true)
+  useEffect(() => {
+    const media = window.matchMedia(query)
+    const listener = () => setMatches(media.matches)
+    listener()
+    media.addEventListener("change", listener)
+    return () => media.removeEventListener("change", listener)
+  }, [query])
+  return matches
+}
+
 export default function Page() {
 
   /**
@@ -61,16 +74,18 @@ export default function Page() {
   const featuresScale = useTransform(smoothFeaturesProgress, [0, 0.55], [1, 0.9])
   const featuresOpacity = useTransform(smoothFeaturesProgress, [0, 0.55], [1, 0])
 
+  const isDesktop = useMediaQuery("(min-width: 768px)")
+
   return (
     <main className="relative min-h-screen w-full bg-background">
       {/* The Wrapper — holds both stacked sections */}
       <div ref={stackRef} className="relative w-full">
         {/* Section 1 — Sticky Hero (light cream, pinned) */}
-        <section className="sticky top-0 h-screen overflow-hidden bg-[#FFF8F0]">
+        <section className="relative md:sticky top-0 min-h-screen md:h-screen overflow-visible md:overflow-hidden bg-[#FFF8F0]">
           <motion.div
             style={{
-              scale: heroScale,
-              opacity: heroOpacity,
+              scale: isDesktop ? heroScale : 1,
+              opacity: isDesktop ? heroOpacity : 1,
               transformOrigin: "center center",
             }}
             className="h-full w-full will-change-transform"
@@ -87,8 +102,8 @@ export default function Page() {
       <div ref={featuresStackRef} className="relative w-full">
         <motion.div
           style={{
-            scale: featuresScale,
-            opacity: featuresOpacity,
+            scale: isDesktop ? featuresScale : 1,
+            opacity: isDesktop ? featuresOpacity : 1,
             transformOrigin: "center bottom",
           }}
           className="will-change-transform"

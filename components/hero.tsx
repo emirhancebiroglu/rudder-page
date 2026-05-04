@@ -44,7 +44,7 @@ export function Hero({ onWaitlistSuccess }: HeroProps) {
 
           {/* Column 2 — OTAT App Mockup */}
           <div
-            className="animate-gentle-in relative flex justify-center lg:justify-end"
+            className="animate-gentle-in relative flex justify-center mt-16 lg:mt-0 lg:justify-end"
             style={{ animationDelay: "240ms" }}
           >
             <OtatCard />
@@ -146,27 +146,27 @@ function OtatCard() {
                   </h2>
                 </div>
 
-                <div className="mt-auto flex w-full shrink-0 items-center justify-center gap-3 relative">
+                <div className="mt-auto flex w-full shrink-0 items-center justify-center gap-2 sm:gap-3 relative">
                   <button
                     type="button"
                     onClick={() => handleAction("done")}
                     disabled={!isTop}
-                    className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-xl text-base font-medium text-white shadow-sm transition-all duration-200 hover:scale-[1.03] hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-[#D4845A]/40 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50"
+                    className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-xl text-sm sm:text-base font-medium text-white shadow-sm transition-all duration-200 hover:scale-[1.03] hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-[#D4845A]/40 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50"
                     style={{ backgroundColor: "#D4845A" }}
                     aria-label="Mark as done"
                   >
-                    <Check className="h-5 w-5" aria-hidden="true" />
+                    <Check className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
                     Done
                   </button>
                   <button
                     type="button"
                     onClick={() => handleAction("skip")}
                     disabled={!isTop}
-                    className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-black/10 bg-transparent px-5 text-base font-medium transition-all duration-200 hover:scale-[1.03] hover:bg-black/5 focus:outline-none focus:ring-2 focus:ring-primary/30 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50"
+                    className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border border-black/10 bg-transparent text-sm sm:text-base font-medium transition-all duration-200 hover:scale-[1.03] hover:bg-black/5 focus:outline-none focus:ring-2 focus:ring-primary/30 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50"
                     style={{ color: "#2D2A26" }}
                     aria-label="Skip this task"
                   >
-                    <X className="h-5 w-5" aria-hidden="true" />
+                    <X className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
                     Skip
                   </button>
                 </div>
