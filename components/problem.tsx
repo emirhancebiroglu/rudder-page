@@ -125,7 +125,7 @@ export function Problem() {
   return (
     <section
       aria-labelledby="problem-heading"
-      className="relative z-10 w-full overflow-hidden border-t border-white/10 bg-[#2D2A26] py-16 sm:py-24 md:py-32 shadow-[0_-30px_60px_rgba(0,0,0,0.2)]"
+      className="relative z-10 w-full overflow-hidden border-t border-white/10 bg-[#2D2A26] px-6 py-16 sm:py-24 md:py-32 shadow-[0_-30px_60px_rgba(0,0,0,0.2)]"
     >
       {/* Warm light bleed at the very top edge */}
       <div
@@ -144,7 +144,7 @@ export function Problem() {
       />
 
       {/* Header */}
-      <div className="relative mx-auto max-w-6xl px-6">
+      <div className="relative mx-auto max-w-6xl">
         <Reveal>
           <div className="mb-5 flex justify-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium uppercase tracking-[0.18em] text-[#FFF8F0]/70 backdrop-blur-md">
@@ -157,7 +157,7 @@ export function Problem() {
         <Reveal delay={80}>
           <h2
             id="problem-heading"
-            className="text-balance text-center text-3xl font-semibold tracking-tight text-[#FFF8F0] sm:text-4xl lg:text-[2.75rem]"
+            className="text-balance text-center text-3xl font-semibold tracking-tight text-[#FFF8F0] sm:text-4xl md:text-5xl lg:text-6xl"
           >
             Sound familiar?
           </h2>

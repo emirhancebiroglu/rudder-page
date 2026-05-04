@@ -77,7 +77,7 @@ export default function Page() {
   const isDesktop = useMediaQuery("(min-width: 768px)")
 
   return (
-    <main className="relative min-h-screen w-full bg-background">
+    <main className="relative min-h-screen w-full overflow-x-hidden bg-background">
       {/* The Wrapper — holds both stacked sections */}
       <div ref={stackRef} className="relative w-full">
         {/* Section 1 — Sticky Hero (light cream, pinned) */}

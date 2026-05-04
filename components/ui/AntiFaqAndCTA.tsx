@@ -83,9 +83,9 @@ export function AntiFaqAndCTA() {
   return (
     <>
       {/* Anti-FAQ Section */}
-      <section className="bg-[#FFF8F0] py-16 sm:py-24 md:py-32">
-        <div className="mx-auto max-w-3xl px-6">
-          <h2 className="mb-12 text-center text-3xl font-bold text-[#2D2A26] md:text-4xl">
+      <section className="bg-[#FFF8F0] px-6 py-20 sm:py-28 md:py-36">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="mb-12 text-center text-3xl font-bold text-[#2D2A26] sm:text-4xl md:text-5xl">
             The Anti-FAQ.
           </h2>
 
@@ -104,12 +104,12 @@ export function AntiFaqAndCTA() {
       </section>
 
       {/* Bottom CTA + Footer Section */}
-      <section className="bg-[#2D2A26] py-16 sm:py-24 md:py-32 pb-safe">
-        <div className="mx-auto max-w-3xl px-6 text-center">
-          <h2 className="mb-4 text-4xl font-bold text-white md:text-5xl">
+      <section className="bg-[#2D2A26] px-6 py-20 sm:py-28 md:py-36 pb-safe">
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className="mb-4 text-3xl font-bold text-white sm:text-4xl md:text-5xl">
             Ready to stop feeling guilty?
           </h2>
-          <p className="mb-10 text-gray-300">
+          <p className="mb-10 text-base text-gray-300 sm:text-lg">
             Join the waitlist. Get early access. Pay $0 for the core app, forever.
           </p>
           <div className="mx-auto max-w-md">

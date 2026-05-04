@@ -263,4 +263,23 @@
       transition: none;
     }
   }
+
+  /* Mobile safe area padding for iPhone home indicator */
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 20px);
+  }
+
+  /* Interactive hover effects using CSS groups - only trigger on hover-capable devices */
+  @media (hover: hover) {
+    .group-waitlist:hover .group-hover-waitlist {
+      transform: scale(1.05);
+      background-color: #c4734a;
+      box-shadow: 0 10px 15px -3px rgba(212, 132, 90, 0.3);
+    }
+    
+    .group-floating:hover {
+      transform: scale(1.02);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+    }
+  }
 }

@@ -43,8 +43,8 @@ export function WaitlistForm({ variant = "light", onSuccess }: WaitlistFormProps
 
   const inputClass =
     variant === "dark"
-      ? "h-[52px] w-full rounded-full border border-white/20 bg-white/10 py-3 px-6 text-base text-white placeholder:text-white/50 focus:border-[#D4845A] focus:outline-none focus:ring-2 focus:ring-[#D4845A]/30 transition-colors md:w-auto"
-      : "h-[52px] w-full rounded-full border border-border bg-card py-3 px-6 text-base text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 transition-colors md:w-auto"
+      ? "h-12 w-full rounded-full border border-white/20 bg-white/10 py-3 px-6 text-base text-white placeholder:text-white/50 focus:border-[#D4845A] focus:outline-none focus:ring-2 focus:ring-[#D4845A]/30 transition-colors md:h-14 md:w-auto"
+      : "h-12 w-full rounded-full border border-border bg-card py-3 px-6 text-base text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 transition-colors md:h-14 md:w-auto"
 
   return (
     <>
@@ -74,7 +74,7 @@ export function WaitlistForm({ variant = "light", onSuccess }: WaitlistFormProps
           type="submit"
           disabled={isSubmitting}
           aria-busy={isSubmitting}
-          className="inline-flex h-[52px] w-full min-w-[160px] items-center justify-center gap-2 rounded-full bg-[#D4845A] px-6 text-base font-medium text-white shadow-sm transition-all duration-300 ease-out hover:scale-[1.05] hover:bg-[#D4845A]/95 hover:shadow-lg hover:shadow-[#D4845A]/30 focus:outline-none focus:ring-2 focus:ring-[#D4845A]/40 focus:ring-offset-2 active:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-75 disabled:hover:scale-100 md:w-auto"
+          className="inline-flex h-12 w-full min-w-[160px] items-center justify-center gap-2 rounded-full bg-[#D4845A] px-6 text-base font-medium text-white shadow-sm transition-all duration-300 ease-out focus:outline-none focus:ring-2 focus:ring-[#D4845A]/40 focus:ring-offset-2 active:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-75 disabled:hover:scale-100 md:h-14 md:w-auto"
         >
           {isSubmitting ? (
             <>

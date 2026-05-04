@@ -13,7 +13,7 @@ export function Hero({ onWaitlistSuccess }: HeroProps) {
   return (
     <section className="relative w-full bg-background">
       <div className="mx-auto max-w-6xl px-6 py-16 sm:py-24 md:py-28 lg:py-32">
-        <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-2 lg:gap-20">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
           {/* Column 1 — Copy & CTA */}
           <div
             className="animate-gentle-in flex flex-col"
@@ -24,12 +24,12 @@ export function Hero({ onWaitlistSuccess }: HeroProps) {
               Early access
             </div>
 
-            <h1 className="text-pretty text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+            <h1 className="text-pretty text-3xl font-semibold tracking-tight text-foreground sm:text-4xl md:text-5xl lg:text-6xl">
               The <span className="text-primary">anti-productivity</span> app
               for ADHD brains.
             </h1>
 
-            <p className="mt-5 max-w-md text-pretty text-lg leading-relaxed text-muted-foreground">
+            <p className="mt-5 max-w-md text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
               Stop staring at endless lists. Rudder shows you one task at a time, uses AI to unstick you when you freeze, and quietly buries the tasks you ignore.
             </p>
 
@@ -44,7 +44,7 @@ export function Hero({ onWaitlistSuccess }: HeroProps) {
 
           {/* Column 2 — OTAT App Mockup */}
           <div
-            className="animate-gentle-in relative flex justify-center mt-16 lg:mt-0 lg:justify-end"
+            className="animate-gentle-in relative flex justify-center mt-12 lg:mt-0 lg:justify-end"
             style={{ animationDelay: "240ms" }}
           >
             <OtatCard />
@@ -151,7 +151,7 @@ function OtatCard() {
                     type="button"
                     onClick={() => handleAction("done")}
                     disabled={!isTop}
-                    className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-xl text-sm sm:text-base font-medium text-white shadow-sm transition-all duration-200 hover:scale-[1.03] hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-[#D4845A]/40 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50"
+                    className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-xl text-sm sm:text-base font-medium text-white shadow-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#D4845A]/40 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50"
                     style={{ backgroundColor: "#D4845A" }}
                     aria-label="Mark as done"
                   >
@@ -162,7 +162,7 @@ function OtatCard() {
                     type="button"
                     onClick={() => handleAction("skip")}
                     disabled={!isTop}
-                    className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border border-black/10 bg-transparent text-sm sm:text-base font-medium transition-all duration-200 hover:scale-[1.03] hover:bg-black/5 focus:outline-none focus:ring-2 focus:ring-primary/30 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50"
+                    className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border border-black/10 bg-transparent text-sm sm:text-base font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/30 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50"
                     style={{ color: "#2D2A26" }}
                     aria-label="Skip this task"
                   >

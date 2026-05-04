@@ -76,22 +76,22 @@ export function FeaturesStickyScroll() {
     <section
       id="how-it-works"
       aria-labelledby="sticky-features-heading"
-      className="relative bg-[#FFF8F0] px-6 py-16 sm:py-24 md:py-32"
+      className="relative bg-[#FFF8F0] px-6 py-20 sm:py-28 md:py-36"
     >
       {/* Section Heading */}
       <h2
         id="sticky-features-heading"
-        className="mx-0 md:mx-auto max-w-3xl text-left md:text-center text-3xl font-bold tracking-tight text-[#2D2A26] text-balance sm:text-4xl md:text-5xl lg:text-6xl"
+        className="mx-auto max-w-3xl text-left md:text-center text-3xl font-bold tracking-tight text-[#2D2A26] text-balance sm:text-4xl md:text-5xl lg:text-6xl"
       >
         How Rudder fights back.
       </h2>
-      <p className="mx-0 md:mx-auto mt-5 max-w-xl text-left md:text-center text-base leading-relaxed text-gray-600 text-pretty sm:text-lg">
+      <p className="mx-auto mt-5 max-w-xl text-left md:text-center text-base leading-relaxed text-gray-600 text-pretty sm:text-lg">
         Five quiet systems working underneath every swipe — designed for
         brains that resist productivity by force.
       </p>
 
       {/* ─── Mobile: simple vertical stack ───────────────────────────────── */}
-      <div className="mx-auto mt-10 flex max-w-xl flex-col gap-10 md:mt-16 md:gap-20 md:hidden">
+      <div className="mx-auto mt-10 flex max-w-lg flex-col gap-10 md:mt-16 md:gap-20 md:hidden">
         {features.map((f) => (
           <div key={f.title} className="flex flex-col gap-6 md:flex-row md:gap-8 pb-4 border-b border-[#2D2A26]/5">
             <div className="flex-1">
@@ -110,7 +110,7 @@ export function FeaturesStickyScroll() {
       {/* ─── Desktop: sticky scroll ──────────────────────────────────────── */}
       <div
         ref={containerRef}
-        className="relative mx-auto mt-20 hidden max-w-6xl md:grid md:grid-cols-2 md:gap-16"
+        className="relative mx-auto mt-20 hidden max-w-6xl md:grid md:grid-cols-2 md:gap-12 lg:gap-16"
       >
         {/* Left — Sticky text column */}
         <div className="sticky top-0 flex h-screen flex-col justify-center">

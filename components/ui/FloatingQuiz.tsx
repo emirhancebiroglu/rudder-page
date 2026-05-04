@@ -279,7 +279,7 @@ export function FloatingQuiz() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              className="fixed right-0 top-0 z-50 flex h-full w-full flex-col bg-[#FFF8F0] shadow-[-20px_0_60px_rgba(0,0,0,0.15)] rounded-l-[2rem] border-l border-[#2D2A26]/5 sm:w-[450px]"
+              className="fixed right-0 top-0 z-50 flex h-full w-full max-w-lg flex-col bg-[#FFF8F0] pb-safe shadow-[-20px_0_60px_rgba(0,0,0,0.15)] rounded-l-[2rem] border-l border-[#2D2A26]/5 sm:w-[450px]"
             >
               {/* Header */}
               <div className="flex shrink-0 items-center justify-between px-6 py-5">

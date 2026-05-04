@@ -38,7 +38,7 @@ export function Pricing() {
     <section
       id="pricing"
       aria-labelledby="pricing-heading"
-      className="relative z-20 rounded-t-[2.5rem] lg:rounded-t-[3rem] bg-[#FFF8F0] px-6 pt-20 sm:pt-32 pb-16 sm:py-24 md:py-32 md:-mt-24 lg:-mt-32 shadow-[0_-30px_60px_-40px_rgba(0,0,0,0.1)]"
+      className="relative z-20 rounded-t-[2.5rem] lg:rounded-t-[3rem] bg-[#FFF8F0] px-6 py-20 sm:py-28 md:py-36 pb-16 md:-mt-24 lg:-mt-32 shadow-[0_-30px_60px_-40px_rgba(0,0,0,0.1)]"
     >
       {/* Header */}
       <motion.h2
@@ -47,7 +47,7 @@ export function Pricing() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-80px" }}
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-        className="relative text-3xl font-bold text-center text-[#2D2A26] md:text-5xl"
+        className="relative text-3xl font-bold text-center text-[#2D2A26] sm:text-4xl md:text-5xl"
       >
         Honest pricing.
       </motion.h2>
@@ -70,7 +70,7 @@ export function Pricing() {
           whileInView="visible"
           viewport={{ once: true, margin: "-60px" }}
           variants={fadeUp}
-          className="bg-white/50 border border-black/5 rounded-3xl p-6 sm:p-10 flex flex-col"
+          className="mx-auto w-full max-w-md bg-white/50 border border-black/5 rounded-3xl p-6 sm:p-8 md:p-10 flex flex-col"
         >
           <div className="mb-6">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#2D2A26]/40 mb-4">
@@ -98,7 +98,7 @@ export function Pricing() {
           <button
             type="button"
             onClick={handleJoinClick}
-            className="w-full h-14 rounded-xl border border-[#2D2A26]/20 bg-transparent text-base font-bold text-[#2D2A26]/70 transition-colors hover:bg-[#2D2A26]/5 hover:border-[#2D2A26]/30 hover:text-[#2D2A26] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D2A26]/30"
+            className="w-full h-12 sm:h-14 rounded-xl border border-[#2D2A26]/20 bg-transparent text-base font-bold text-[#2D2A26]/70 transition-colors hover:bg-[#2D2A26]/5 hover:border-[#2D2A26]/30 hover:text-[#2D2A26] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D2A26]/30"
           >
             Join waitlist
           </button>
@@ -111,7 +111,7 @@ export function Pricing() {
           whileInView="visible"
           viewport={{ once: true, margin: "-60px" }}
           variants={fadeUp}
-          className="relative bg-white border-2 border-[#D4845A] rounded-3xl p-6 sm:p-10 shadow-[0_8px_30px_rgba(212,132,90,0.2)] flex flex-col"
+          className="mx-auto w-full max-w-md relative bg-white border-2 border-[#D4845A] rounded-3xl p-6 sm:p-8 md:p-10 shadow-[0_8px_30px_rgba(212,132,90,0.2)] flex flex-col"
         >
           {/* Most Popular badge */}
           <span className="absolute top-5 right-5 rounded-full bg-[#D4845A]/10 px-3 py-1 text-[11px] font-semibold text-[#D4845A]">
@@ -144,7 +144,7 @@ export function Pricing() {
           <button
             type="button"
             onClick={handleJoinClick}
-            className="w-full h-14 rounded-xl bg-[#D4845A] text-base font-bold text-white shadow-md shadow-[#D4845A]/25 transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4845A]/50"
+            className="w-full h-12 sm:h-14 rounded-xl bg-[#D4845A] text-base font-bold text-white shadow-md shadow-[#D4845A]/25 transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4845A]/50"
           >
             Join waitlist
           </button>
