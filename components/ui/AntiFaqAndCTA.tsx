@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import Link from "next/link"
 import { AnimatePresence, motion } from "framer-motion"
 import { Plus, Minus } from "lucide-react"
 import { WaitlistForm } from "@/components/ui/WaitlistForm"
@@ -115,16 +116,27 @@ export function AntiFaqAndCTA() {
             <WaitlistForm variant="dark" />
           </div>
 
-          <div className="mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between text-sm">
-            <div className="flex flex-col items-center md:items-start gap-1 mb-6 md:mb-0">
-              <span className="font-bold text-[#D4845A]">Rudder</span>
-              <span className="text-gray-400">Built for people with ADHD.</span>
+          <div className="mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row items-start justify-between gap-10 text-sm">
+            <div className="flex flex-col">
+              <span className="text-[#D4845A] font-bold text-lg">Rudder</span>
+              <span className="text-gray-400 mt-1">Built for people with ADHD.</span>
+              <span className="text-gray-500 text-xs mt-4">© 2026 Rudder. All rights reserved.</span>
             </div>
-            <div className="flex gap-6">
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">X (Twitter)</a>
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">TikTok</a>
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">Privacy</a>
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">Terms</a>
+            <div className="flex gap-12 md:gap-20">
+              <div className="flex flex-col">
+                <span className="text-white font-medium mb-3 block">Social</span>
+                <div className="flex flex-col gap-3 text-gray-400">
+                  <a href="#" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">X (Twitter)</a>
+                  <a href="#" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">TikTok</a>
+                </div>
+              </div>
+              <div className="flex flex-col">
+                <span className="text-white font-medium mb-3 block">Legal</span>
+                <div className="flex flex-col gap-3 text-gray-400">
+                  <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
+                  <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
+                </div>
+              </div>
             </div>
           </div>
         </div>

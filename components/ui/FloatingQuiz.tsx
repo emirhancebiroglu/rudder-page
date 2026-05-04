@@ -214,18 +214,20 @@ export function FloatingQuiz() {
       <motion.button
         type="button"
         onClick={() => setIsOpen(true)}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
+        onPointerEnter={() => setIsHovered(true)}
+        onPointerLeave={() => setIsHovered(false)}
         whileTap={{ scale: 0.95 }}
+        initial={{ width: "3rem" }}
         animate={{ width: isHovered ? "auto" : "3rem" }}
         transition={{ type: "spring", stiffness: 400, damping: 25 }}
-        className="fixed bottom-4 right-4 z-40 flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border border-white/20 bg-[#D4845A] text-white shadow-lg shadow-[#D4845A]/30 focus:outline-none focus:ring-2 focus:ring-[#D4845A]/60 focus:ring-offset-2 sm:bottom-8 sm:right-8"
+        className="fixed bottom-4 right-4 z-40 flex h-12 w-12 min-w-[3rem] items-center justify-center overflow-hidden rounded-full border border-white/20 bg-[#D4845A] text-white shadow-lg shadow-[#D4845A]/30 focus:outline-none focus:ring-2 focus:ring-[#D4845A]/60 focus:ring-offset-2 sm:bottom-8 sm:right-8"
         aria-label="Take the 1-Min Quiz"
       >
         <span className="flex shrink-0 items-center justify-center pl-3.5">
           <Brain className="h-4 w-4 shrink-0" aria-hidden="true" />
         </span>
         <motion.span
+          initial={{ opacity: 0, width: 0 }}
           animate={{ opacity: isHovered ? 1 : 0, width: isHovered ? "auto" : 0 }}
           transition={{ type: "spring", stiffness: 400, damping: 25 }}
           className="overflow-hidden whitespace-nowrap pr-4 pl-2 text-sm font-medium"
