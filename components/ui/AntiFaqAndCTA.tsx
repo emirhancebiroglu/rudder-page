@@ -104,7 +104,7 @@ export function AntiFaqAndCTA() {
       </section>
 
       {/* Bottom CTA + Footer Section */}
-      <section className="bg-[#2D2A26] px-6 py-20 sm:py-28 md:py-36 pb-safe">
+      <section className="bg-[#2D2A26] px-6 py-20 sm:py-28 md:py-36 pb-20 sm:pb-32 pb-safe">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="mb-4 text-3xl font-bold text-white sm:text-4xl md:text-5xl">
             Ready to stop feeling guilty?
@@ -120,7 +120,6 @@ export function AntiFaqAndCTA() {
             <div className="flex flex-col">
               <span className="text-[#D4845A] font-bold text-lg">Rudder</span>
               <span className="text-gray-400 mt-1">Built for people with ADHD.</span>
-              <span className="text-gray-500 text-xs mt-4">© 2026 Rudder. All rights reserved.</span>
             </div>
             <div className="flex gap-12 md:gap-20">
               <div className="flex flex-col">
@@ -138,6 +137,11 @@ export function AntiFaqAndCTA() {
                 </div>
               </div>
             </div>
+          </div>
+
+          <div className="mt-8 sm:mt-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-gray-500">
+            <span>© 2026 Rudder. All rights reserved.</span>
+            <span className="text-gray-600">Crafted with focus.</span>
           </div>
         </div>
       </section>
