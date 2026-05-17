@@ -107,7 +107,7 @@ export function AntiFaqAndCTA() {
       <section className="bg-[#2D2A26] px-6 py-20 sm:py-28 md:py-36 pb-20 sm:pb-32 pb-safe">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="mb-4 text-3xl font-bold text-white sm:text-4xl md:text-5xl">
-            Ready to stop feeling guilty?
+            Ready to stop staring at the same task for the third day in a row?
           </h2>
           <p className="mb-10 text-base text-gray-300 sm:text-lg">
             Join the waitlist. Get early access. Pay $0 for the core app, forever.

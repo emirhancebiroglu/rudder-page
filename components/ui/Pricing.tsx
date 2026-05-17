@@ -83,7 +83,7 @@ export function Pricing() {
           </div>
 
           <p className="text-sm text-[#2D2A26]/70 leading-relaxed mb-8">
-            Everything you need to escape the endless lists.
+            Enough to find out if one task at a time actually works for you.
           </p>
 
           <ul className="space-y-4 mb-10 flex-1">
@@ -129,7 +129,7 @@ export function Pricing() {
           </div>
 
           <p className="text-sm text-[#2D2A26]/70 leading-relaxed mb-8">
-            The ultimate toolkit for your executive functions.
+            For brains that need more than one intervention a day.
           </p>
 
           <ul className="space-y-4 mb-10 flex-1">

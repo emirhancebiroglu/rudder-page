@@ -30,7 +30,7 @@ export function Hero({ onWaitlistSuccess }: HeroProps) {
             </h1>
 
             <p className="mt-5 max-w-md text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Stop staring at endless lists. Rudder shows you one task at a time, uses AI to unstick you when you freeze, and quietly buries the tasks you ignore.
+              Stop staring at endless lists. Rudder shows you one task at a time, uses AI to unstick you when you&apos;ve been staring at the same task for hours, and quietly buries the tasks you ignore.
             </p>
 
             <div className="mt-8 w-full max-w-md">
