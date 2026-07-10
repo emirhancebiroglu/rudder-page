@@ -1,36 +1,181 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rudder
+
+<p align="center">
+  <b>Rudder is a polished, static Next.js landing page for an ADHD-focused product narrative, built around a single-task experience, a Supabase-powered waitlist, and a strong editorial brand.</b>
+</p>
+
+<p align="center">
+  <a href="https://nextjs.org/">
+    <img src="https://img.shields.io/badge/Next.js-16.2.4-000000?logo=nextdotjs&logoColor=white" alt="Next.js 16.2.4" />
+  </a>
+  <a href="https://react.dev/">
+    <img src="https://img.shields.io/badge/React-19.2.4-61DAFB?logo=react&logoColor=000000" alt="React 19.2.4" />
+  </a>
+  <a href="https://www.typescriptlang.org/">
+    <img src="https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white" alt="TypeScript 5" />
+  </a>
+  <a href="https://tailwindcss.com/">
+    <img src="https://img.shields.io/badge/Tailwind%20CSS-4.x-38BDF8?logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4" />
+  </a>
+  <a href="https://supabase.com/">
+    <img src="https://img.shields.io/badge/Supabase-Backend-3ECF8E?logo=supabase&logoColor=white" alt="Supabase" />
+  </a>
+  <a href="#deployment">
+    <img src="https://img.shields.io/badge/Static%20Export-Enabled-6B7280" alt="Static Export Enabled" />
+  </a>
+</p>
+
+---
+
+## Overview
+
+Rudder is a product marketing site and waitlist experience designed to feel calm, intentional, and focused. The page structure is built to support a clear story:
+
+- A high-contrast hero that introduces the product in one line
+- A problem section that speaks directly to the user pain point
+- A feature narrative that uses motion and pacing to keep the page engaging
+- Pricing, founder note, and FAQ/CTA sections that build trust
+- Privacy and Terms pages for a more complete product presence
+- A floating quiz and waitlist flow to convert interest into signups
+
+The project is configured as a static export, so it can be deployed to any static hosting platform without requiring a custom Node server.
+
+## Highlights
+
+- App Router-based Next.js application
+- Static output via `output: "export"`
+- SEO-ready metadata, Open Graph image, and sitemap route
+- Supabase-backed waitlist form
+- Motion-driven UI with Framer Motion
+- Accessible component primitives from Radix UI
+- Tailwind CSS 4 styling with custom design tokens
+- Privacy and Terms pages included in the app
+
+## Tech Stack
+
+| Layer | Tools |
+| --- | --- |
+| Framework | Next.js 16 |
+| UI | React 19, Tailwind CSS 4, Radix UI |
+| Motion | Framer Motion |
+| Forms and state | React Hook Form, client state hooks |
+| Backend | Supabase |
+| Icons and UI helpers | Lucide React, class-variance-authority, clsx, tailwind-merge |
+| Quality | TypeScript, ESLint |
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 20.9 or newer
+- npm, pnpm, yarn, or bun
+
+### Install
+
+```bash
+npm install
+```
+
+### Environment Variables
+
+Create a `.env.local` file in the project root with the following values:
+
+```bash
+NEXT_PUBLIC_SUPABASE_URL=your-supabase-project-url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
+```
+
+These are required for the waitlist form in `components/ui/WaitlistForm.tsx` and `lib/supabase.ts`.
+
+### Run Locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Script | Description |
+| --- | --- |
+| `npm run dev` | Starts the development server |
+| `npm run build` | Builds the project and generates the static export in `out/` |
+| `npm run lint` | Runs ESLint |
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```text
+app/
+  layout.tsx
+  page.tsx
+  privacy/page.tsx
+  terms/page.tsx
+  sitemap.ts
+  opengraph-image.tsx
+components/
+  hero.tsx
+  problem.tsx
+  ui/
+    WaitlistForm.tsx
+    Pricing.tsx
+    AntiFaqAndCTA.tsx
+    FloatingQuiz.tsx
+lib/
+  supabase.ts
+styles/
+  global.css
+public/
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Supabase Setup
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The waitlist form inserts emails into a `waitlist` table and expects duplicate email errors to be handled cleanly.
 
-## Deploy on Vercel
+Recommended schema:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```sql
+create table if not exists public.waitlist (
+  id bigint generated by default as identity primary key,
+  email text not null unique,
+  created_at timestamptz not null default now()
+);
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+If you change the table structure, keep the client-side insert in sync with it.
+
+## Deployment
+
+This repository uses:
+
+```ts
+output: "export"
+trailingSlash: true
+```
+
+That means the build is intended for static hosting. After `npm run build`, deploy the generated `out/` directory to a static host such as GitHub Pages, Cloudflare Pages, Netlify, or any platform that serves static files.
+
+Because the site is exported statically, make sure any future feature you add is compatible with static output. Server-side features that require a long-running Node process will need a different deployment strategy.
+
+## Quality Notes
+
+- Metadata, Open Graph, and JSON-LD are already wired in `app/layout.tsx`
+- The site includes `privacy` and `terms` routes for a more complete public presence
+- The current workflow uses ESLint as the primary check
+- There is no automated test suite defined yet, so linting and manual review are the main safety net
+
+## Design Notes
+
+Rudder is intentionally not a generic SaaS template. The visual system leans into:
+
+- Strong typography and editorial spacing
+- Warm, low-friction color palettes
+- Intentional motion instead of constant decoration
+- A single-task product story that reinforces the brand promise
+
+If you extend the UI, keep that tone consistent so the site continues to feel distinctive.
+
+## License
+
+No license file is currently defined in this repository.
+
